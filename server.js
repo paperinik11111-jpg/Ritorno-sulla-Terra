@@ -1,0 +1,246 @@
+const http = require('http');
+const WebSocket = require('ws');
+const crypto = require('crypto');
+
+// Render assegna automaticamente la porta tramite process.env.PORT
+const PORTA = process.env.PORT || 8080;
+
+// DEVE ESSERE IDENTICA A QUELLA NEL TUO FILE PHP SU ARUBA!
+const CHIAVE_SEGRETA = "LaMiaChiaveSuperSegreta2026!";
+const MAX_GIOCATORI = 12;
+
+// 1. Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
+const serverHttp = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Server Spaziale 3D Attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI);
+});
+
+// 2. Aggancia il server WebSocket al server HTTP
+const wss = new WebSocket.Server({ server: serverHttp });
+
+const giocatori = {};
+let laserAttivi = [];
+let prossimoIdLaser = 1;
+
+// Verifica la firma del token generato da PHP
+function verificaTokenPHP(token) {
+    if (!token || typeof token !== 'string') return null;
+    const parti = token.split('.');
+    if (parti.length !== 2) return null;
+
+    const [payload, firmaRicevuta] = parti;
+    const firmaAttesa = crypto
+        .createHmac('sha256', CHIAVE_SEGRETA)
+        .update(payload)
+        .digest('hex');
+
+    if (firmaRicevuta !== firmaAttesa) return null;
+
+    try {
+        const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
+        if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
+        return dati.username;
+    } catch (e) {
+        return null;
+    }
+}
+
+function distanza3D(obj1, obj2) {
+    const dx = obj1.x - obj2.x;
+    const dy = obj1.y - obj2.y;
+    const dz = obj1.z - obj2.z;
+    return Math.sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+function rigeneraNave(nave) {
+    nave.x = (Math.random() - 0.5) * 40;
+    nave.y = 2 + Math.random() * 10;
+    nave.z = (Math.random() - 0.5) * 40;
+    nave.rotY = Math.random() * Math.PI * 2;
+    nave.rotX = 0;
+    nave.hp = 100;
+}
+
+wss.on('connection', (ws) => {
+    let usernameGiocatore = null;
+
+    const timeoutAuth = setTimeout(() => {
+        if (!usernameGiocatore) ws.close(4001, 'Autenticazione scaduta');
+    }, 5000);
+
+    ws.on('message', (messaggio) => {
+        try {
+            const dati = JSON.parse(messaggio);
+
+            // LOGIN CON TOKEN PHP
+            if (dati.tipo === 'login' && !usernameGiocatore) {
+                const usernameVerificato = verificaTokenPHP(dati.token);
+
+                if (!usernameVerificato) {
+                    ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida. Rifai il login sul sito.' }));
+                    ws.close();
+                    return;
+                }
+
+                if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
+                    ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena (12/12 giocatori). Riprova tra poco!' }));
+                    ws.close();
+                    return;
+                }
+
+                // Evita doppi accessi con lo stesso account
+                if (giocatori[usernameVerificato]) {
+                    ws.send(JSON.stringify({ tipo: 'errore', testo: 'Questo utente è già in partita!' }));
+                    ws.close();
+                    return;
+                }
+
+                clearTimeout(timeoutAuth);
+                usernameGiocatore = usernameVerificato;
+
+                const nuovaNave = {
+                    id: usernameGiocatore,
+                    x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
+                    ultimoSparo: 0,
+                    colore: Math.random() * 0xffffff,
+                    input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
+                };
+                rigeneraNave(nuovaNave);
+                giocatori[usernameGiocatore] = nuovaNave;
+
+                console.log(`Entrato: ${usernameGiocatore}`);
+                ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore }));
+                return;
+            }
+
+            // COMANDI DI VOLO
+            if (dati.tipo === 'input' && usernameGiocatore && giocatori[usernameGiocatore]) {
+                giocatori[usernameGiocatore].input = dati.tasti;
+            }
+        } catch (e) {}
+    });
+
+    ws.on('close', () => {
+        clearTimeout(timeoutAuth);
+        if (usernameGiocatore && giocatori[usernameGiocatore]) {
+            console.log(`Uscito: ${usernameGiocatore}`);
+            delete giocatori[usernameGiocatore];
+        }
+    });
+});
+
+// CICLO DI GIOCO A 25 Hz
+const TICK_RATE = 25;
+const VELOCITA_AVANTI = 0.45;
+const VELOCITA_ROTAZIONE = 0.06;
+const VELOCITA_LASER = 1.8;
+const RAGGIO_NAVE = 1.4;
+const RAGGIO_LASER = 0.4;
+
+setInterval(() => {
+    const ora = Date.now();
+    const listaId = Object.keys(giocatori);
+    if (listaId.length === 0) return;
+
+    // 1. Movimento e Laser
+    for (const id of listaId) {
+        const nave = giocatori[id];
+        const t = nave.input;
+
+        if (t.sinistra) nave.rotY += VELOCITA_ROTAZIONE;
+        if (t.destra)   nave.rotY -= VELOCITA_ROTAZIONE;
+        if (t.su)       nave.rotX += VELOCITA_ROTAZIONE;
+        if (t.giu)      nave.rotX -= VELOCITA_ROTAZIONE;
+        nave.rotX = Math.max(-1.2, Math.min(1.2, nave.rotX));
+
+        const dirX = -Math.sin(nave.rotY) * Math.cos(nave.rotX);
+        const dirY = Math.sin(nave.rotX);
+        const dirZ = -Math.cos(nave.rotY) * Math.cos(nave.rotX);
+
+        let spinta = 0;
+        if (t.avanti)   spinta = VELOCITA_AVANTI;
+        if (t.indietro) spinta = -VELOCITA_AVANTI * 0.5;
+
+        if (spinta !== 0) {
+            nave.x += dirX * spinta;
+            nave.y += dirY * spinta;
+            nave.z += dirZ * spinta;
+        }
+
+        if (t.spara && ora - nave.ultimoSparo > 300) {
+            nave.ultimoSparo = ora;
+            laserAttivi.push({
+                id: 'laser_' + prossimoIdLaser++,
+                proprietario: id,
+                x: nave.x + dirX * 2,
+                y: nave.y + dirY * 2,
+                z: nave.z + dirZ * 2,
+                vx: dirX * VELOCITA_LASER,
+                vy: dirY * VELOCITA_LASER,
+                vz: dirZ * VELOCITA_LASER,
+                vita: 50
+            });
+        }
+    }
+
+    // 2. Collisioni Nave-Nave
+    for (let i = 0; i < listaId.length; i++) {
+        for (let j = i + 1; j < listaId.length; j++) {
+            const naveA = giocatori[listaId[i]];
+            const naveB = giocatori[listaId[j]];
+            const dist = distanza3D(naveA, naveB);
+            const minDist = RAGGIO_NAVE * 2;
+
+            if (dist < minDist && dist > 0) {
+                const sovr = (minDist - dist) / 2;
+                const nx = (naveA.x - naveB.x) / dist;
+                const ny = (naveA.y - naveB.y) / dist;
+                const nz = (naveA.z - naveB.z) / dist;
+
+                naveA.x += nx * sovr * 1.5; naveA.y += ny * sovr * 1.5; naveA.z += nz * sovr * 1.5;
+                naveB.x -= nx * sovr * 1.5; naveB.y -= ny * sovr * 1.5; naveB.z -= nz * sovr * 1.5;
+
+                naveA.hp -= 10; naveB.hp -= 10;
+                if (naveA.hp <= 0) rigeneraNave(naveA);
+                if (naveB.hp <= 0) rigeneraNave(naveB);
+            }
+        }
+    }
+
+    // 3. Collisioni Laser-Nave
+    for (let i = laserAttivi.length - 1; i >= 0; i--) {
+        const laser = laserAttivi[i];
+        laser.x += laser.vx; laser.y += laser.vy; laser.z += laser.vz;
+        laser.vita--;
+
+        let colpito = false;
+        for (const id of listaId) {
+            if (id === laser.proprietario) continue;
+            const bersaglio = giocatori[id];
+            if (distanza3D(laser, bersaglio) < (RAGGIO_NAVE + RAGGIO_LASER)) {
+                bersaglio.hp -= 25;
+                colpito = true;
+                if (bersaglio.hp <= 0) rigeneraNave(bersaglio);
+                break;
+            }
+        }
+        if (colpito || laser.vita <= 0) laserAttivi.splice(i, 1);
+    }
+
+    // 4. Invio stato a tutti i giocatori
+    const statoMondo = JSON.stringify({
+        tipo: 'aggiornamento',
+        giocatori: giocatori,
+        laser: laserAttivi
+    });
+
+    wss.clients.forEach((client) => {
+        if (client.readyState === WebSocket.OPEN) {
+            client.send(statoStanza = statoMondo);
+        }
+    });
+}, 1000 / TICK_RATE);
+
+serverHttp.listen(PORTA, () => {
+    console.log(`Server avviato sulla porta ${PORTA}`);
+});

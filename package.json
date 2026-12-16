@@ -1,0 +1,12 @@
+{
+  "name": "gioco-spaziale-3d",
+  "version": "1.0.0",
+  "description": "Server multiplayer 3D a 25Hz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
