@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const PORTA = process.env.PORT || 8080;
 
 // DEVE ESSERE IDENTICA A QUELLA NEL TUO FILE PHP SU ARUBA!
-const CHIAVE_SEGRETA = "LaMiaChiaveSuperSegreta2026!";
+const CHIAVE_SEGRETA = "Grandegiocorstm";
 const MAX_GIOCATORI = 12;
 
 // 1. Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
