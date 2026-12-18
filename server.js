@@ -98,11 +98,12 @@ wss.on('connection', (ws) => {
                 clearTimeout(timeoutAuth);
                 usernameGiocatore = usernameVerificato;
 
+                // sostituito Math.random() * 0xffffff, con 0x99FF33
                 const nuovaNave = {
                     id: usernameGiocatore,
                     x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
                     ultimoSparo: 0,
-                    colore: Math.random() * 0xffffff,
+                    colore: 0x99FF33,
                     input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
                 };
                 rigeneraNave(nuovaNave);
