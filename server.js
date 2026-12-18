@@ -84,11 +84,11 @@ wss.on('connection', (ws) => {
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     const action = messaggioweb.azione || 'nessuna azione';
 
-                                                                                                                    if (action.slice(0, 10)==="startnyck") {
+                                                                                                                    if (action.slice(0, 10)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                            MAX_GIOCATORI=action.slice(11,2);
                                                                                                                                                            ws.close();
                                                                                                                                                            return;
-                                                                                                                                                           }
+                                                                                                                                                           } // fine richiesta di inizio nuova partita
                                                                      
                                                                                                                     if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
                                                                                                                                                                         ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena. Riprova tra poco!' }));
@@ -118,7 +118,7 @@ wss.on('connection', (ws) => {
                                                                                                                       giocatori[usernameGiocatore] = nuovaNave;
 
                                                                                                                       console.log(`Entrato: ${usernameGiocatore}`);
-                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
+                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 10)+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
                                                                                                                       return;
                                                                                                                       }
 
