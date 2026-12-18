@@ -5,7 +5,6 @@ const crypto = require('crypto');
 // Render assegna automaticamente la porta tramite process.env.PORT
 const PORTA = process.env.PORT || 8080;
 
-// DEVE ESSERE IDENTICA A QUELLA NEL TUO FILE PHP SU ARUBA!
 const CHIAVE_SEGRETA = "Grandegiocorstm";
 const MAX_GIOCATORI = 12;
 
