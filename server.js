@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
-var MAX_GIOCATORI = 12;
+let MAX_GIOCATORI = 12;
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
