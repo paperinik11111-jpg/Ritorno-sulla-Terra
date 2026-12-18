@@ -86,11 +86,11 @@ wss.on('connection', (ws) => {
                                                                                                                     const action = messaggioweb.azione || 'nessuna azione';
 
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
-                                                                                                                                                          if (action.slice(10,1)==="0") {
-                                                                                                                                                                                        MAX_GIOCATORI=Number(action.slice(11,1));
-                                                                                                                                                                                        }
+                                                                                                                                                          if (action.slice(10,11)==="0") {
+                                                                                                                                                                                         MAX_GIOCATORI=Number(action.slice(11));
+                                                                                                                                                                                         }
                                                                                                                                                                                    else {
-                                                                                                                                                                                         MAX_GIOCATORI=Number(action.slice(10,2));
+                                                                                                                                                                                         MAX_GIOCATORI=Number(action.slice(10));
                                                                                                                                                                                         }
                                                                                                                                                           debug=action.slice(10,1);
                                                                                                                                                           // ws.close();
