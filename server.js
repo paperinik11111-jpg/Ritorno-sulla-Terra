@@ -92,9 +92,10 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                    else {
                                                                                                                                                                                          MAX_GIOCATORI=Number(action.slice(10));
                                                                                                                                                                                         }
-                                                                                                                                                          debug=action.slice(10,1);
-                                                                                                                                                          // ws.close();
-                                                                                                                                                          // return;
+                                                                                                                                                          
+                                                                                                                                                          ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
+                                                                                                                                                          ws.close();
+                                                                                                                                                          return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
                                                                      
                                                                                                                     if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
