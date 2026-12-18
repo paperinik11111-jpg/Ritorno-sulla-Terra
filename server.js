@@ -38,7 +38,7 @@ function verificaTokenPHP(token) {
                                  try {
                                      const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
                                      if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
-                                     return dati.azione;
+                                     return dati;
                                     }
                           catch (e) {
                                     return null;
@@ -74,13 +74,17 @@ wss.on('connection', (ws) => {
 
                                                                    // LOGIN CON TOKEN PHP
                                                                    if (dati.tipo === 'login' && !usernameGiocatore) {
-                                                                                                                    const usernameVerificato = verificaTokenPHP(dati.token);
+                                                                                                                    const messaggioweb = verificaTokenPHP(dati.token);
+                                                                                                                    if (!messaggioweb || !datiToken.username) {
+                                                                                                                                                              ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida. Rifai il login sul sito.' }));
+                                                                                                                                                              ws.close();
+                                                                                                                                                              return;
+                                                                                                                                                              }
 
-                                                                                                                    if (!usernameVerificato) {
-                                                                                                                                              ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida.' }));
-                                                                                                                                              ws.close();
-                                                                                                                                              return;
-                                                                                                                                              }
+                                                                                                                    const usernameVerificato = messaggioweb.username;
+                                                                                                                    const action = messaggioweb.azione || 'nessuna azione';
+                                                                     
+                                                                                                                    const usernameVerificato = verificaTokenPHP(dati.token);
 
                                                                                                                     if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
                                                                                                                                                                         ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena. Riprova tra poco!' }));
