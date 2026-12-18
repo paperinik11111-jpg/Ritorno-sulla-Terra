@@ -92,7 +92,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                    else {
                                                                                                                                                                                          MAX_GIOCATORI=Number(action.slice(10));
                                                                                                                                                                                         }
-                                                                                                                                                          
+                                                                                                                                                          debug=MAX_GIOCATORI;
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
                                                                                                                                                           ws.close();
                                                                                                                                                           return;
