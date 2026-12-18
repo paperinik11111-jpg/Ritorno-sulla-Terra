@@ -75,11 +75,11 @@ wss.on('connection', (ws) => {
                                                                    // LOGIN CON TOKEN PHP
                                                                    if (dati.tipo === 'login' && !usernameGiocatore) {
                                                                                                                     const messaggioweb = verificaTokenPHP(dati.token);
-                                                                                                                    if (!messaggioweb || !datiToken.username) {
-                                                                                                                                                              ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida. Rifai il login sul sito.' }));
-                                                                                                                                                              ws.close();
-                                                                                                                                                              return;
-                                                                                                                                                              }
+                                                                                                                    if (!messaggioweb || !messaggioweb.username) {
+                                                                                                                                                                 ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida. Rifai il login sul sito.' }));
+                                                                                                                                                                 ws.close();
+                                                                                                                                                                 return;
+                                                                                                                                                                 }
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     const action = messaggioweb.azione || 'nessuna azione';
