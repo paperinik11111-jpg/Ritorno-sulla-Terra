@@ -8,13 +8,13 @@ const PORTA = process.env.PORT || 8080;
 const CHIAVE_SEGRETA = "Grandegiocorstm";
 const MAX_GIOCATORI = 12;
 
-// 1. Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
+// Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI);
-});
+                                                    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+                                                    res.end('Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI);
+                                                    });
 
-// 2. Aggancia il server WebSocket al server HTTP
+// Aggancia il server WebSocket al server HTTP
 const wss = new WebSocket.Server({ server: serverHttp });
 
 const giocatori = {};
@@ -23,26 +23,27 @@ let prossimoIdLaser = 1;
 
 // Verifica la firma del token generato da PHP
 function verificaTokenPHP(token) {
-    if (!token || typeof token !== 'string') return null;
-    const parti = token.split('.');
-    if (parti.length !== 2) return null;
+                                 if (!token || typeof token !== 'string') return null;
+                                 const parti = token.split('.');
+                                 if (parti.length !== 2) return null;
 
-    const [payload, firmaRicevuta] = parti;
-    const firmaAttesa = crypto
-        .createHmac('sha256', CHIAVE_SEGRETA)
-        .update(payload)
-        .digest('hex');
+                                 const [payload, firmaRicevuta] = parti;
+                                 const firmaAttesa = crypto
+                                 .createHmac('sha256', CHIAVE_SEGRETA)
+                                 .update(payload)
+                                 .digest('hex');
 
-    if (firmaRicevuta !== firmaAttesa) return null;
+                                 if (firmaRicevuta !== firmaAttesa) return null;
 
-    try {
-        const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-        if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
-        return dati.username;
-    } catch (e) {
-        return null;
-    }
-}
+                                 try {
+                                     const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
+                                     if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
+                                     return dati.username;
+                                    }
+                          catch (e) {
+                                    return null;
+                                    }
+                                  }
 
 function distanza3D(obj1, obj2) {
     const dx = obj1.x - obj2.x;
