@@ -46,20 +46,20 @@ function verificaTokenPHP(token) {
                                   }
 
 function distanza3D(obj1, obj2) {
-    const dx = obj1.x - obj2.x;
-    const dy = obj1.y - obj2.y;
-    const dz = obj1.z - obj2.z;
-    return Math.sqrt(dx * dx + dy * dy + dz * dz);
-}
+                                const dx = obj1.x - obj2.x;
+                                const dy = obj1.y - obj2.y;
+                                const dz = obj1.z - obj2.z;
+                                return Math.sqrt(dx * dx + dy * dy + dz * dz);
+                                }
 
 function rigeneraNave(nave) {
-    nave.x = (Math.random() - 0.5) * 40;
-    nave.y = 2 + Math.random() * 10;
-    nave.z = (Math.random() - 0.5) * 40;
-    nave.rotY = Math.random() * Math.PI * 2;
-    nave.rotX = 0;
-    nave.hp = 100;
-}
+                            nave.x = (Math.random() - 0.5) * 40;
+                            nave.y = 2 + Math.random() * 10;
+                            nave.z = (Math.random() - 0.5) * 40;
+                            nave.rotY = Math.random() * Math.PI * 2;
+                            nave.rotX = 0;
+                            nave.hp = 100;
+                            }
 
 wss.on('connection', (ws) => {
     let usernameGiocatore = null;
