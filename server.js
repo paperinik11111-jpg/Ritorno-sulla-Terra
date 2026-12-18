@@ -84,8 +84,6 @@ wss.on('connection', (ws) => {
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     const action = messaggioweb.azione || 'nessuna azione';
                                                                      
-                                                                                                                    const usernameVerificato = verificaTokenPHP(dati.token);
-
                                                                                                                     if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
                                                                                                                                                                         ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena. Riprova tra poco!' }));
                                                                                                                                                                         ws.close();
