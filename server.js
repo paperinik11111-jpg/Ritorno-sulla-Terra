@@ -11,7 +11,7 @@ const MAX_GIOCATORI = 12;
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI);
+                                                    res.end('Server di Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI);
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
@@ -38,7 +38,7 @@ function verificaTokenPHP(token) {
                                  try {
                                      const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
                                      if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
-                                     return dati.username;
+                                     return dati;
                                     }
                           catch (e) {
                                     return null;
