@@ -86,8 +86,8 @@ wss.on('connection', (ws) => {
 
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           MAX_GIOCATORI=action.slice(11,2);
-                                                                                                                                                          ws.close();
-                                                                                                                                                          return;
+                                                                                                                                                          // ws.close();
+                                                                                                                                                          // return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
                                                                      
                                                                                                                     if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
