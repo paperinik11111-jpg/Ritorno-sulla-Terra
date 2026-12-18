@@ -12,7 +12,7 @@ let debug;
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Server di Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + "DEBUG: "+debug);
+                                                    res.end('Server di Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug);
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
