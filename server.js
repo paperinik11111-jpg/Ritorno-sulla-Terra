@@ -21,7 +21,7 @@ const wss = new WebSocket.Server({ server: serverHttp });
 const giocatori = {};
 let laserAttivi = [];
 let prossimoIdLaser = 1;
-
+debug=50;
 // Verifica la firma del token generato da PHP
 function verificaTokenPHP(token) {
                                  if (!token || typeof token !== 'string') return null;
