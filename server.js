@@ -92,7 +92,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                    else {
                                                                                                                                                                                          MAX_GIOCATORI=Number(action.slice(10,2));
                                                                                                                                                                                         }
-                                                                                                                                                          debug=MAX_GIOCATORI;
+                                                                                                                                                          debug=action.slice(10,1);
                                                                                                                                                           // ws.close();
                                                                                                                                                           // return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
