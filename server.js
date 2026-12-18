@@ -130,8 +130,8 @@ wss.on('connection', (ws) => {
     });
 });
 
-// CICLO DI GIOCO A 25 Hz
-const TICK_RATE = 25;
+// CICLO DI GIOCO A 20 Hz
+const TICK_RATE = 20;
 const VELOCITA_AVANTI = 0.45;
 const VELOCITA_ROTAZIONE = 0.06;
 const VELOCITA_LASER = 1.8;
