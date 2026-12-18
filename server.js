@@ -62,57 +62,57 @@ function rigeneraNave(nave) {
                             }
 
 wss.on('connection', (ws) => {
-    let usernameGiocatore = null;
+                             let usernameGiocatore = null;
 
-    const timeoutAuth = setTimeout(() => {
-        if (!usernameGiocatore) ws.close(4001, 'Autenticazione scaduta');
-    }, 5000);
+                             const timeoutAuth = setTimeout(() => {
+                                                                  if (!usernameGiocatore) ws.close(4001, 'Autenticazione scaduta');
+                                                                  }, 5000);
 
-    ws.on('message', (messaggio) => {
-        try {
-            const dati = JSON.parse(messaggio);
+                              ws.on('message', (messaggio) => {
+                                                              try {
+                                                                  const dati = JSON.parse(messaggio);
 
-            // LOGIN CON TOKEN PHP
-            if (dati.tipo === 'login' && !usernameGiocatore) {
-                const usernameVerificato = verificaTokenPHP(dati.token);
+                                                                   // LOGIN CON TOKEN PHP
+                                                                   if (dati.tipo === 'login' && !usernameGiocatore) {
+                                                                                                                    const usernameVerificato = verificaTokenPHP(dati.token);
 
-                if (!usernameVerificato) {
-                    ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida. Rifai il login sul sito.' }));
-                    ws.close();
-                    return;
-                }
+                                                                                                                    if (!usernameVerificato) {
+                                                                                                                                              ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida.' }));
+                                                                                                                                              ws.close();
+                                                                                                                                              return;
+                                                                                                                                              }
 
-                if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
-                    ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena (12/12 giocatori). Riprova tra poco!' }));
-                    ws.close();
-                    return;
-                }
+                                                                                                                    if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
+                                                                                                                                                                        ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena. Riprova tra poco!' }));
+                                                                                                                                                                        ws.close();
+                                                                                                                                                                        return;
+                                                                                                                                                                        }
 
-                // Evita doppi accessi con lo stesso account
-                if (giocatori[usernameVerificato]) {
-                    ws.send(JSON.stringify({ tipo: 'errore', testo: 'Questo utente è già in partita!' }));
-                    ws.close();
-                    return;
-                }
+                                                                                                                     // Evita doppi accessi con lo stesso account
+                                                                                                                     if (giocatori[usernameVerificato]) {
+                                                                                                                                                        ws.send(JSON.stringify({ tipo: 'errore', testo: 'Questo utente è già in partita!' }));
+                                                                                                                                                        ws.close();
+                                                                                                                                                        return;
+                                                                                                                                                        }
 
-                clearTimeout(timeoutAuth);
-                usernameGiocatore = usernameVerificato;
+                                                                                                                      clearTimeout(timeoutAuth);
+                                                                                                                      usernameGiocatore = usernameVerificato;
 
-                // sostituito Math.random() * 0xffffff, con 0x99FF33
-                const nuovaNave = {
-                    id: usernameGiocatore,
-                    x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
-                    ultimoSparo: 0,
-                    colore: 0x99FF33,
-                    input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
-                };
-                rigeneraNave(nuovaNave);
-                giocatori[usernameGiocatore] = nuovaNave;
+                                                                                                                      // sostituito Math.random() * 0xffffff, con 0x99FF33
+                                                                                                                      const nuovaNave = {
+                                                                                                                                        id: usernameGiocatore,
+                                                                                                                                        x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
+                                                                                                                                        ultimoSparo: 0,
+                                                                                                                                        colore: 0x99FF33,
+                                                                                                                                        input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
+                                                                                                                                        };
+                                                                                                                      rigeneraNave(nuovaNave);
+                                                                                                                      giocatori[usernameGiocatore] = nuovaNave;
 
-                console.log(`Entrato: ${usernameGiocatore}`);
-                ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore }));
-                return;
-            }
+                                                                                                                      console.log(`Entrato: ${usernameGiocatore}`);
+                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore }));
+                                                                                                                      return;
+                                                                                                                      }
 
             // COMANDI DI VOLO
             if (dati.tipo === 'input' && usernameGiocatore && giocatori[usernameGiocatore]) {
