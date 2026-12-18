@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
-const MAX_GIOCATORI = 12;
+var MAX_GIOCATORI = 12;
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
@@ -83,6 +83,12 @@ wss.on('connection', (ws) => {
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     const action = messaggioweb.azione || 'nessuna azione';
+
+                                                                                                                    if (action.slice(0, 10)==="startnyck") {
+                                                                                                                                                           MAX_GIOCATORI=action.slice(11,2);
+                                                                                                                                                           ws.close();
+                                                                                                                                                           return;
+                                                                                                                                                           }
                                                                      
                                                                                                                     if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
                                                                                                                                                                         ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena. Riprova tra poco!' }));
