@@ -38,7 +38,7 @@ function verificaTokenPHP(token) {
                                  try {
                                      const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
                                      if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
-                                     return dati.username;
+                                     return dati.azione;
                                     }
                           catch (e) {
                                     return null;
