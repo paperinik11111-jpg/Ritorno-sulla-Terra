@@ -112,7 +112,7 @@ wss.on('connection', (ws) => {
                                                                                                                       giocatori[usernameGiocatore] = nuovaNave;
 
                                                                                                                       console.log(`Entrato: ${usernameGiocatore}`);
-                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action }));
+                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action+" Tutto ok" }));
                                                                                                                       return;
                                                                                                                       }
 
