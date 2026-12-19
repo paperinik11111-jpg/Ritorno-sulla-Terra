@@ -83,8 +83,8 @@ wss.on('connection', (ws) => {
                                                                                                                                                                  }
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
-                                                                                                                    const action = messaggioweb.azione || 'nessuna azione';
-
+                                                                                                                    let action = messaggioweb.azione || 'nessuna azione';
+                                                                                                                   debug=action;
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          MAX_GIOCATORI=Number(action.slice(11));
