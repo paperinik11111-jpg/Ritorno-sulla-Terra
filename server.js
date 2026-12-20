@@ -88,7 +88,7 @@ wss.on('connection', (ws) => {
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
-                                                                                                                    debug=action;
+                                                                                                                    if (debug==="nessuno") debug=action;
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          debugdue="meno di 10  giocatoti";
