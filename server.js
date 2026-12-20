@@ -7,12 +7,16 @@ const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
 let MAX_GIOCATORI = 12;
-let debug;
+let debug="nessuno";
+let debugdue="nessuno";
+let debugtre="nessuno";
+let debugquattro="nessuno";
+let debugcinque="nessuno;
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Server di Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug);
+                                                    res.end('Server di Ritorno sulla Terra versione mirabolante attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug."DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE"+debugcinque);
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
@@ -87,13 +91,16 @@ wss.on('connection', (ws) => {
                                                                                                                    debug=action;
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           if (action.slice(10,11)==="0") {
+                                                                                                                                                                                         debugdue="meno di 10  giocatoti";
                                                                                                                                                                                          MAX_GIOCATORI=Number(action.slice(11));
                                                                                                                                                                                          }
                                                                                                                                                                                    else {
+                                                                                                                                                                                        debugtre="oltre i 9 giocatori";
                                                                                                                                                                                          MAX_GIOCATORI=Number(action.slice(10));
                                                                                                                                                                                         }
-                                                                                                                                                          debug=MAX_GIOCATORI;
+                                                                                                                                                          debugquattro=MAX_GIOCATORI;
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
+                                                                                                                                                          debugcinque="Partita iniziata";
                                                                                                                                                           ws.close();
                                                                                                                                                           return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
@@ -126,7 +133,7 @@ wss.on('connection', (ws) => {
                                                                                                                       giocatori[usernameGiocatore] = nuovaNave;
 
                                                                                                                       console.log(`Entrato: ${usernameGiocatore}`);
-                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 10)+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
+                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 9)+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
                                                                                                                       return;
                                                                                                                       }
 
