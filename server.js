@@ -12,11 +12,12 @@ let debugdue="nessuno";
 let debugtre="nessuno";
 let debugquattro="nessuno";
 let debugcinque="nessuno";
+let debugsei="nessuno";
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque);
+                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei);
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
@@ -68,6 +69,7 @@ function rigeneraNave(nave) {
 
 wss.on('connection', (ws) => {
                              let usernameGiocatore = null;
+                             dubgsei="Connessione avvenuta";
 
                              const timeoutAuth = setTimeout(() => {
                                                                   if (!usernameGiocatore) ws.close(4001, 'Autenticazione scaduta');
