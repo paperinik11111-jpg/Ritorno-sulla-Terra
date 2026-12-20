@@ -11,7 +11,7 @@ let debug="nessuno";
 let debugdue="nessuno";
 let debugtre="nessuno";
 let debugquattro="nessuno";
-let debugcinque="nessuno;
+let debugcinque="nessuno";
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
