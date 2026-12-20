@@ -20,17 +20,40 @@ let energiaoggetto = [];
 let energonoggetto = [];
 let costruzionespoggetto = [];
 let scudispoggetto =  [];
+let primooggettodentrosp = [];
+let secondooggettodentrosp = [];
+let terzooggettodentrosp = [];
+let quartooggettodentrosp = [];
+let quintooggettodentrosp = [];
 let costruzionesezioneunooggetto = [];
 let scudisezioneunooggetto = [];
+let primooggettodentrosezioneuno = [];
+let secondooggettodentrosezioneuno = [];
+let terzooggettodentrosezioneuno = [];
+let quartooggettodentrosezioneuno = [];
+let quintooggettodentrosezioneuno = [];
 let costruzionesezionedueoggetto = [];
 let scudisezionedueoggetto = [];
+let primooggettodentrosezionedue = [];
+let secondooggettodentrosezionedue = [];
+let terzooggettodentrosezionedue = [];
+let quartooggettodentrosezionedue = [];
+let quintooggettodentrosezionedue = [];
 let costruzionesezionetreoggetto = [];
 let scudisezionetreoggetto = [];
+let primooggettodentrosezionetre = [];
+let secondooggettodentrosezionetre = [];
+let terzooggettodentrosezionetre = [];
+let quartooggettodentrosezionetre = [];
+let quintooggettodentrosezionetre = [];
 let posizionexoggetto = [];
 let posizioneyoggetto = [];
 let posizionezoggetto = [];
+let velocitaoggetto = [];
+let azioneincorsooggetto = [];
+let orainizioazioneoggetto = [];
+let oggettochelocontiene = [];
 let proprietariooggetto = [];
-
 
 
 
