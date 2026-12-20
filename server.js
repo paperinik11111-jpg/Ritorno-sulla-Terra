@@ -14,6 +14,26 @@ let debugquattro="nessuno";
 let debugcinque="nessuno";
 let debugsei="nessuno";
 
+let tipooggetto = [];
+let nomeoggetto = [];
+let energiaoggetto = [];
+let energonoggetto = [];
+let costruzionespoggetto = [];
+let scudispoggetto =  [];
+let costruzionesezioneunooggetto = [];
+let scudisezioneunooggetto = [];
+let costruzionesezionedueoggetto = [];
+let scudisezionedueoggetto = [];
+let costruzionesezionetreoggetto = [];
+let scudisezionetreoggetto = [];
+let posizionexoggetto = [];
+let posizioneyoggetto = [];
+let posizionezoggetto = [];
+let proprietariooggetto = [];
+
+
+
+
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
