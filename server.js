@@ -13,6 +13,7 @@ let debugtre="nessuno";
 let debugquattro="nessuno";
 let debugcinque="nessuno";
 let debugsei="nessuno";
+let debugsette="nessuno";
 
 let tipooggetto = [];
 let nomeoggetto = [];
@@ -60,7 +61,7 @@ let proprietariooggetto = [];
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei);
+                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei+"DEBUGSETTE: "+debugsette);
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
@@ -143,9 +144,10 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                         debugtre="oltre i 9 giocatori";
                                                                                                                                                                                         MAX_GIOCATORI=Number(action.slice(10));
                                                                                                                                                                                         }
-                                                                                                                                                          debugquattro=MAX_GIOCATORI;
+                                                                                                                                                          debugquattro=action.slice(10);
+                                                                                                                                                          debugsette=Number(action.slice(10));
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
-                                                                                                                                                          debugcinque="Partita iniziata";
+                                                                                                                                                          debugcinque=action.slice(10,11);
                                                                                                                                                           ws.close();
                                                                                                                                                           return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
