@@ -120,6 +120,7 @@ function oraattuale(data = new Date()) {
 
   return `${ore}${minuti}${secondi}`;
 }
+
 wss.on('connection', (ws) => {
                              let usernameGiocatore = null;
                              dubgsei="Connessione avvenuta";
