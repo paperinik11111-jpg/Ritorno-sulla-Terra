@@ -64,7 +64,7 @@ let proprietariooggetto = [];
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei+"DEBUGSETTE: "+debugsette+"<BR>"+proprietariooggetto[0]);
+                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei+"DEBUGSETTE: "+debugsette+"DEBUGOTTO: "+debugotto+"array: "+proprietariooggetto[0]);
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
@@ -158,7 +158,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                         }
                                                                                                                                                           MAX_GIOCATORI=MAX_GIOCATORI+numerogiocatori[codicepartita];
                                                                                                                                                           debugquattro=action.slice(10);
-                                                                                                                                                          debugsette=Number(action.slice(10));
+                                                                                                                                                          debugsette=Number(action.slice(11,12));
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
                                                                                                                                                           debugcinque=action.slice(10,11);
                                                                                                                                                           // Nuova partita
@@ -229,7 +229,8 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                  azioneincorsooggetto[pianeta+12*codicepartita]="nessuna";
                                                                                                                                                                                                                                  orainizioazioneoggetto[pianeta+12*codicepartita]="000000";
                                                                                                                                                                                                                                  oggettochelocontiene[pianeta+12*codicepartita]="00000";
-                                                                                                                                                                                                                                 proprietariooggetto[pianeta+12*codicepartita]=giocatore[pianeta+12*codicepartita];                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                 proprietariooggetto[pianeta+12*codicepartita]=giocatore[pianeta+12*codicepartita];
+                                                                                                                                                                                                                                 debugotto=proprietariooggetto[pianeta+12*codicepartita];
                                                                                                                                                                                                                                  }
                                                                                                                                                           // fine pianeti, serre, soldati, caccia, astronavi
                                                                                                                                                           // fine nuova partita
