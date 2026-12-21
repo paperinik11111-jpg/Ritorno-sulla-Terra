@@ -6,7 +6,8 @@ const crypto = require('crypto');
 const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
-let MAX_GIOCATORI = 12;
+let MAX_GIOCATORI = 0;
+let numerogiocatori = [];
 let debug="nessuno";
 let debugdue="nessuno";
 let debugtre="nessuno";
@@ -137,17 +138,27 @@ wss.on('connection', (ws) => {
                                                                                                                     if (debug==="nessuno") debug=action;
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           if (action.slice(10,11)==="0") {
-                                                                                                                                                                                         debugdue="meno di 10  giocatoti";
-                                                                                                                                                                                         MAX_GIOCATORI=Number(action.slice(11));
+                                                                                                                                                                                         debugdue="meno di 10  giocatori";
+                                                                                                                                                                                         MAX_GIOCATORI=MAX_GIOCATORI+Number(action.slice(11));
+                                                                                                                                                                                         numerogiocatori[Number(action.slice(9,10))]=Number(action.slice(11));
                                                                                                                                                                                          }
                                                                                                                                                                                    else {
                                                                                                                                                                                         debugtre="oltre i 9 giocatori";
-                                                                                                                                                                                        MAX_GIOCATORI=Number(action.slice(10));
+                                                                                                                                                                                        MAX_GIOCATORI=MAX_GIOCATORI+Number(action.slice(10));
+                                                                                                                                                                                        numerogiocatori[Number(action.slice(9,10))]=Number(action.slice(10));
                                                                                                                                                                                         }
                                                                                                                                                           debugquattro=action.slice(10);
                                                                                                                                                           debugsette=Number(action.slice(10));
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
                                                                                                                                                           debugcinque=action.slice(10,11);
+                                                                                                                                                          // Nuova partita
+                                                                                                                                                          // pianeti, serre, soldati, caccia, astronavi
+                                                                                                                                                          const cx = Math.floor(Math.random() * 3000)+600;                                                                                                                                                          
+                                                                                                                                                          const cy = Math.floor(Math.random() * 3000)+600;
+                                                                                                                                                          const cz = Math.floor(Math.random() * 3000)+600;
+                                                                                                                                                          const qenergon = Math.floor(Math.random() * 251);
+                                                                                                                                                          // fine pianeti, serre, soldati, caccia, astronavi
+                                                                                                                                                          // fine nuova partita
                                                                                                                                                           ws.close();
                                                                                                                                                           return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
