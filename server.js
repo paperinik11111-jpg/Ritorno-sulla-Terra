@@ -159,6 +159,51 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                  const cy = Math.floor(Math.random() * 3000)+600;
                                                                                                                                                                                                                                  const cz = Math.floor(Math.random() * 3000)+600;
                                                                                                                                                                                                                                  const qenergon = Math.floor(Math.random() * 251);
+                                                                                                                                                                                                                                 for (let controllo=0;controllo<pianeta;controllo++) {
+                                                                                                                                                                                                                                 tipooggetto[pianeta+12*codicepartita]="Pianeta";
+                                                                                                                                                                                                                                 let numgioc=String(pianeta);
+                                                                                                                                                                                                                                 if (numgioc.length===1) numgioc="0"+numgioc;                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                 nomeoggetto[pianeta+12*codicepartita]="p00"+numgioc;
+                                                                                                                                                                                                                                 energiaoggetto[pianeta+12*codicepartita]=100;
+let energonoggetto = [];
+let costruzionespoggetto = [];
+let scudispoggetto =  [];
+let primooggettodentrosp = [];
+let secondooggettodentrosp = [];
+let terzooggettodentrosp = [];
+let quartooggettodentrosp = [];
+let quintooggettodentrosp = [];
+let costruzionesezioneunooggetto = [];
+let scudisezioneunooggetto = [];
+let primooggettodentrosezioneuno = [];
+let secondooggettodentrosezioneuno = [];
+let terzooggettodentrosezioneuno = [];
+let quartooggettodentrosezioneuno = [];
+let quintooggettodentrosezioneuno = [];
+let costruzionesezionedueoggetto = [];
+let scudisezionedueoggetto = [];
+let primooggettodentrosezionedue = [];
+let secondooggettodentrosezionedue = [];
+let terzooggettodentrosezionedue = [];
+let quartooggettodentrosezionedue = [];
+let quintooggettodentrosezionedue = [];
+let costruzionesezionetreoggetto = [];
+let scudisezionetreoggetto = [];
+let primooggettodentrosezionetre = [];
+let secondooggettodentrosezionetre = [];
+let terzooggettodentrosezionetre = [];
+let quartooggettodentrosezionetre = [];
+let quintooggettodentrosezionetre = [];
+let posizionexoggetto = [];
+let posizioneyoggetto = [];
+let posizionezoggetto = [];
+let velocitaoggetto = [];
+let azioneincorsooggetto = [];
+let orainizioazioneoggetto = [];
+let oggettochelocontiene = [];
+let proprietariooggetto = [];                                                               
+                                                                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                 
                                                                                                                                                                                                                                  }
                                                                                                                                                           // fine pianeti, serre, soldati, caccia, astronavi
                                                                                                                                                           // fine nuova partita
