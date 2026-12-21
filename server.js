@@ -114,12 +114,12 @@ function rigeneraNave(nave) {
                             }
 
 function oraattuale(data = new Date()) {
-  const ore = String(data.getHours()).padStart(2, '0');
-  const minuti = String(data.getMinutes()).padStart(2, '0');
-  const secondi = String(data.getSeconds()).padStart(2, '0');
+                                       const ore = String(data.getHours()).padStart(2, '0');
+                                       const minuti = String(data.getMinutes()).padStart(2, '0');
+                                       const secondi = String(data.getSeconds()).padStart(2, '0');
 
-  return `${ore}${minuti}${secondi}`;
-}
+                                       return `${ore}${minuti}${secondi}`;
+                                       }
 
 wss.on('connection', (ws) => {
                              let usernameGiocatore = null;
@@ -155,7 +155,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                    else {
                                                                                                                                                                                         debugtre="oltre i 9 giocatori";
                                                                                                                                                                                         MAX_GIOCATORI=MAX_GIOCATORI+Number(action.slice(10));
-                                                                                                                                                                                        numerogiocatori[codicepartita)]=Number(action.slice(10));
+                                                                                                                                                                                        numerogiocatori[codicepartita]=Number(action.slice(10));
                                                                                                                                                                                         }
                                                                                                                                                           debugquattro=action.slice(10);
                                                                                                                                                           debugsette=Number(action.slice(10));
