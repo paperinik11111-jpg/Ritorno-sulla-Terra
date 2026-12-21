@@ -17,6 +17,7 @@ let debugquattro="nessuno";
 let debugcinque="nessuno";
 let debugsei="nessuno";
 let debugsette="nessuno";
+let debugotto="nessuno";
 
 let tipooggetto = [];
 let nomeoggetto = [];
