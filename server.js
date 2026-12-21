@@ -7,6 +7,7 @@ const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
 let MAX_GIOCATORI = 0;
+let codicepartita;
 let numerogiocatori = [];
 let giocatore = [];
 let debug="nessuno";
@@ -146,17 +147,16 @@ wss.on('connection', (ws) => {
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
                                                                                                                     if (debug==="nessuno") debug=action;
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
-                                                                                                                                                          const codicepartita=Number(action.slice(9,10));
+                                                                                                                                                          codicepartita=Number(action.slice(9,10));
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          debugdue="meno di 10  giocatori";
-                                                                                                                                                                                         MAX_GIOCATORI=MAX_GIOCATORI+Number(action.slice(11));
                                                                                                                                                                                          numerogiocatori[codicepartita]=Number(action.slice(11));
                                                                                                                                                                                          }
                                                                                                                                                                                    else {
                                                                                                                                                                                         debugtre="oltre i 9 giocatori";
-                                                                                                                                                                                        MAX_GIOCATORI=MAX_GIOCATORI+Number(action.slice(10));
                                                                                                                                                                                         numerogiocatori[codicepartita]=Number(action.slice(10));
                                                                                                                                                                                         }
+                                                                                                                                                          MAX_GIOCATORI=MAX_GIOCATORI+numerogiocatori[codicepartita];
                                                                                                                                                           debugquattro=action.slice(10);
                                                                                                                                                           debugsette=Number(action.slice(10));
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
