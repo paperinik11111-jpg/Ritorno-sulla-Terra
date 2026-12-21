@@ -113,6 +113,13 @@ function rigeneraNave(nave) {
                             nave.hp = 100;
                             }
 
+function oraattuale(data = new Date()) {
+  const ore = String(data.getHours()).padStart(2, '0');
+  const minuti = String(data.getMinutes()).padStart(2, '0');
+  const secondi = String(data.getSeconds()).padStart(2, '0');
+
+  return `${ore}${minuti}${secondi}`;
+}
 wss.on('connection', (ws) => {
                              let usernameGiocatore = null;
                              dubgsei="Connessione avvenuta";
@@ -193,36 +200,33 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                  terzooggettodentrosp[pianeta+12*codicepartita]="00000";
                                                                                                                                                                                                                                  quartooggettodentrosp[pianeta+12*codicepartita]="00000";
                                                                                                                                                                                                                                  quintooggettodentrosp[pianeta+12*codicepartita]="00000";
-let terzooggettodentrosp = [];
-let quartooggettodentrosp = [];
-let quintooggettodentrosp = [];
-let costruzionesezioneunooggetto = [];
-let scudisezioneunooggetto = [];
-let primooggettodentrosezioneuno = [];
-let secondooggettodentrosezioneuno = [];
-let terzooggettodentrosezioneuno = [];
-let quartooggettodentrosezioneuno = [];
-let quintooggettodentrosezioneuno = [];
-let costruzionesezionedueoggetto = [];
-let scudisezionedueoggetto = [];
-let primooggettodentrosezionedue = [];
-let secondooggettodentrosezionedue = [];
-let terzooggettodentrosezionedue = [];
-let quartooggettodentrosezionedue = [];
-let quintooggettodentrosezionedue = [];
-let costruzionesezionetreoggetto = [];
-let scudisezionetreoggetto = [];
-let primooggettodentrosezionetre = [];
-let secondooggettodentrosezionetre = [];
-let terzooggettodentrosezionetre = [];
-let quartooggettodentrosezionetre = [];
-let quintooggettodentrosezionetre = [];
-let posizionexoggetto = [];
-let posizioneyoggetto = [];
-let posizionezoggetto = [];
-let velocitaoggetto = [];
-let azioneincorsooggetto = [];
-let orainizioazioneoggetto = [];
+                                                                                                                                                                                                                                 costruzionesezioneunooggetto[pianeta+12*codicepartita]="s";
+                                                                                                                                                                                                                                 scudisezioneunooggetto[pianeta+12*codicepartita]=0;
+                                                                                                                                                                                                                                 primooggettodentrosezioneuno[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 secondooggettodentrosezioneuno[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 terzooggettodentrosezioneuno[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 quartooggettodentrosezioneuno[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 quintooggettodentrossezioneuno[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 costruzionesezionedueoggetto[pianeta+12*codicepartita]="s";
+                                                                                                                                                                                                                                 scudisezionedueoggetto[pianeta+12*codicepartita]=0;
+                                                                                                                                                                                                                                 primooggettodentrosezionedue[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 secondooggettodentrosezionedue[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 terzooggettodentrosezionedue[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 quartooggettodentrosezionedue[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 quintooggettodentrossezionedue[pianeta+12*codicepartita]="00000"
+                                                                                                                                                                                                                                 costruzionesezionetreoggetto[pianeta+12*codicepartita]="s";
+                                                                                                                                                                                                                                 scudisezionetreoggetto[pianeta+12*codicepartita]=0;
+                                                                                                                                                                                                                                 primooggettodentrosezionetre[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 secondooggettodentrosezionetre[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 terzooggettodentrosezionetre[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 quartooggettodentrosezionetre[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 quintooggettodentrossezionetre[pianeta+12*codicepartita]="00000";
+                                                                                                                                                                                                                                 posizionexoggetto[pianeta+12*codicepartita]=cx;
+                                                                                                                                                                                                                                 posizioneyoggetto[pianeta+12*codicepartita]=cy;
+                                                                                                                                                                                                                                 posizionezoggetto[pianeta+12*codicepartita]=cz;
+                                                                                                                                                                                                                                 velocitaoggetto[pianeta+12*codicepartita]=0;
+                                                                                                                                                                                                                                 azioneincorsooggetto[pianeta+12*codicepartita]="nessuna";
+                                                                                                                                                                                                                                 orainizioazioneoggetto[pianeta+12*codicepartita];
 let oggettochelocontiene = [];
 let proprietariooggetto = [];                                                               
                                                                                                                                                                                                                                                                                       }
