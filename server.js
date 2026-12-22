@@ -6,8 +6,7 @@ const crypto = require('crypto');
 const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
-let MAX_GIOCATORI = 0;
-const MAX_OGGETTI_PER_PARTITA = 1000;
+let MAX_GIOCATORI = 0;const MAX_OGGETTI_PER_PARTITA = 1000;
 let codicepartita;
 let numerogiocatori = [];
 let giocatore = [];
@@ -52,7 +51,7 @@ let primooggettodentrosezioneuno = [];
 let secondooggettodentrosezioneuno = [];
 let terzooggettodentrosezioneuno = [];
 let quartooggettodentrosezioneuno = [];
-let quintooggettodentrosezioneuno = [];
+let quintooggettodentrossezioneuno = [];
 let costruzionesezionedueoggetto = [];
 let scudisezionedueoggetto = [];
 let primooggettodentrosezionedue = [];
