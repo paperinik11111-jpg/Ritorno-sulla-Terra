@@ -1,6 +1,6 @@
 {
   "name": "Ritorno sulla Terra",
-  "version": "1.0.0",
+  "version": " 1.0.0",
   "description": "Server multiplayer 3D a 20Hz",
   "main": "server.js",
   "scripts": {
