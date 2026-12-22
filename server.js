@@ -81,7 +81,7 @@ let proprietariooggetto = [];
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
                                                     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei+"DEBUGSETTE: "+debugsette+"DEBUGOTTO: "+debugotto+"array0: "+proprietariooggetto[0]+"array1: "+proprietariooggetto[1]+"ARRAY COMPLETO: " + JSON.stringify(proprietariooggetto, null, 2)"ARRAY DEBUG COMPLETO: " + JSON.stringify(debugarray, null, 2));
+                                                    res.end('Il server di Ritorno sulla Terra versione mirabolante è attivo! Giocatori online: ' + Object.keys(giocatori).length + '/' + MAX_GIOCATORI + " DEBUG: "+debug+"DEBUGDUE: "+debugdue+"DEBUGTRE: "+debugtre+"DEBUGQUATTRO: "+debugquattro+"DEBUGCINQUE: "+debugcinque+"DEBUGSEI: "+debugsei+"DEBUGSETTE: "+debugsette+"DEBUGOTTO: "+debugotto+"array0: "+proprietariooggetto[0]+"array1: "+proprietariooggetto[1]+"ARRAY COMPLETO: " + JSON.stringify(proprietariooggetto, null, 2)+"ARRAY DEBUG COMPLETO: " + JSON.stringify(debugarray, null, 2));
                                                     });
 
 // Aggancia il server WebSocket al server HTTP
