@@ -307,7 +307,10 @@ wss.on('connection', (ws) => {
             if (dati.tipo === 'input' && usernameGiocatore && giocatori[usernameGiocatore]) {
                 giocatori[usernameGiocatore].input = dati.tasti;
             }
-        } catch (e) {}
+        } catch (errore) {
+    debugotto = "ERRORE: " + errore.message; // Così lo leggi subito nella pagina HTTP!
+    console.error(errore);
+}
     });
 
     ws.on('close', () => {
