@@ -6,13 +6,14 @@ const crypto = require('crypto');
 const PORTA = process.env.PORT || 8080;
 
 const CHIAVE_SEGRETA = "Grandegiocorstm";
-let MAX_GIOCATORI = 0;const MAX_OGGETTI_PER_PARTITA = 1000;
+let MAX_GIOCATORI = 0;
+const MAX_OGGETTI_PER_PARTITA = 1000;
 let codicepartita;
 let numerogiocatori = [];
 let giocatore = [];
 let numgioc;
 let controllo;
-let cx;2
+let cx;
 let cy;
 let cz;
 let pianeta;
@@ -265,9 +266,21 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                      debugarray[1]="due";
                                                                                                                                                                                                                                      debugarray[10]="undici";
                                                                                                                                                                                                                                      } // fine pianeti
-                                                                                                                                                          for (pianeta=0; pianeta<(numerogiocatori[codicepartita]); pianeta++) { // astronavi
-                                                                                                                                                                                                                               
-                                                                                                                                                                                                                               } // fine astronavi
+                                                                                                                                                          numogg=pianeta;
+                                                                                                                                                          for (spiderman=pianeta; spiderman<(numerogiocatori[codicepartita]+pianeta); spiderman++) { // astronavi
+                                                                                                                                                                                                                                                   // Spiderman conterrà il numero del giocatore per poter assegnare il proprietario
+                                                                                                                                                                                                                                                   // numogg comterrà il primo indice libero per la nuova astronave
+                                                                                                                                                                                                                                                   for (urca=0;urca<2;urca++) {
+                                                                                                                                                                                                                                                                              ultimaastronave++;
+                                                                                                                                                                                                                                                                              stringa=Number(ultimaastronave);
+                                                                                                                                                                                                                                                                              for (geppo=stringa.lenght;geppo<4;geppo++) stringa="0"+stringa;
+                                                                                                                                                                                                                                                                              stringa="a"+stringa;
+                                                                                                                                                                                                                                                                              nomeoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=stringa;
+                                                                                                                                                                                                                                                                              // QUI assegnare tutti i valori dell'astronave
+                                                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                                              numogg++;
+                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                   } // fine astronavi
                                                                                                                                                           // fine pianeti, serre, soldati, caccia, astronavi
                                                                                                                                                           // fine nuova partita
                                                                                                                                                           ws.close();
