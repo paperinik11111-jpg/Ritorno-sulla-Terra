@@ -12,6 +12,11 @@ let numerogiocatori = [];
 let giocatore = [];
 let numgioc;
 let controllo;
+let cx;
+let cy;
+let cz;
+let pianeta;
+let qenergon;
 let debug="nessuno";
 let debugdue="nessuno";
 let debugtre="nessuno";
@@ -165,11 +170,11 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                          giocatore[geppo+12*codicepartita]=giocatore[geppo+12*codicepartita].trim();
                                                                                                                                                                                                                          } // fine memorizza i nomi dei giocatori dal secondo al'ultimo
                                                                                                                                                           // pianeti, serre, soldati, caccia, astronavi
-                                                                                                                                                          for (let pianeta=0; pianeta<numerogiocatori[codicepartita]; pianeta++) {
-                                                                                                                                                                                                                                 let cx = Math.floor(Math.random() * 2600)+800;
-                                                                                                                                                                                                                                 let cy = Math.floor(Math.random() * 2600)+800;
-                                                                                                                                                                                                                                 let cz = Math.floor(Math.random() * 2600)+800;
-                                                                                                                                                                                                                                 const qenergon = Math.floor(Math.random() * 251);
+                                                                                                                                                          for (pianeta=0; pianeta<numerogiocatori[codicepartita]; pianeta++) {
+                                                                                                                                                                                                                                 cx = Math.floor(Math.random() * 2600)+800;
+                                                                                                                                                                                                                                 cy = Math.floor(Math.random() * 2600)+800;
+                                                                                                                                                                                                                                 cz = Math.floor(Math.random() * 2600)+800;
+                                                                                                                                                                                                                                 qenergon = Math.floor(Math.random() * 251);
                                                                                                                                                                                                                                  controllo=-1;
                                                                                                                                                                                                                                  for (controllo=0;controllo<pianeta;controllo++) {
                                                                                                                                                                                                                                                                                  let diffx=cx-posizionex[controllo+12*codicepartita];
