@@ -10,6 +10,8 @@ let MAX_GIOCATORI = 0;
 let codicepartita;
 let numerogiocatori = [];
 let giocatore = [];
+let numgioc;
+let controllo;
 let debug="nessuno";
 let debugdue="nessuno";
 let debugtre="nessuno";
@@ -146,22 +148,16 @@ wss.on('connection', (ws) => {
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
-                                                                                                                    if (debug==="nessuno") debug=action;
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
                                                                                                                                                           if (action.slice(10,11)==="0") {
-                                                                                                                                                                                         debugdue="meno di 10  giocatori";
                                                                                                                                                                                          numerogiocatori[codicepartita]=Number(action.slice(11,12));
                                                                                                                                                                                          }
                                                                                                                                                                                    else {
-                                                                                                                                                                                        debugtre="oltre i 9 giocatori";
                                                                                                                                                                                         numerogiocatori[codicepartita]=Number(action.slice(10,12));
                                                                                                                                                                                         }
                                                                                                                                                           MAX_GIOCATORI=MAX_GIOCATORI+numerogiocatori[codicepartita];
-                                                                                                                                                          debugquattro=action.slice(10);
-                                                                                                                                                          debugsette=Number(action.slice(11,12));
                                                                                                                                                           ws.send(JSON.stringify({ tipo: 'risposta', fatto: "Ok" }));
-                                                                                                                                                          debugcinque=action.slice(10,11);
                                                                                                                                                           // Nuova partita
                                                                                                                                                           giocatore[12*codicepartita]=usernameVerificato; // memorizza il nickname del primo giocatore (che ha avviato la partita)
                                                                                                                                                           for (let geppo=1;geppo<numerogiocatori[codicepartita];geppo++) { // memorizza i nicknames dei giocatori dal secondo all'ultimo
@@ -174,7 +170,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                  let cy = Math.floor(Math.random() * 3000)+600;
                                                                                                                                                                                                                                  let cz = Math.floor(Math.random() * 3000)+600;
                                                                                                                                                                                                                                  const qenergon = Math.floor(Math.random() * 251);
-                                                                                                                                                                                                                                 let controllo=-1;
+                                                                                                                                                                                                                                 controllo=-1;
                                                                                                                                                                                                                                  for (controllo=0;controllo<pianeta;controllo++) {
                                                                                                                                                                                                                                                                                  let diffx=cx-posizionex[controllo+12*codicepartita];
                                                                                                                                                                                                                                                                                  if (diffx<0) diffx=diffx*(-1);
@@ -189,9 +185,8 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                                                                                                           controllo=-1;
                                                                                                                                                                                                                                                                                                                           }
                                                                                                                                                                                                                                                                                  }
-                                                                                                                                                                                                                                 debugotto="Ci arrivo!";
                                                                                                                                                                                                                                  tipooggetto[pianeta+12*codicepartita]="Pianeta";
-                                                                                                                                                                                                                                 let numgioc=String(pianeta);
+                                                                                                                                                                                                                                 numgioc=String(pianeta);
                                                                                                                                                                                                                                  if (numgioc.length===1) numgioc="0"+numgioc;                                                                                                                                                                                                                                 
                                                                                                                                                                                                                                  nomeoggetto[pianeta+12*codicepartita]="p00"+numgioc;
                                                                                                                                                                                                                                  energiaoggetto[pianeta+12*codicepartita]=100;
