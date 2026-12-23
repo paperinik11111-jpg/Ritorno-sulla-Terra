@@ -45,32 +45,20 @@ let energiaoggetto = [];
 let energonoggetto = [];
 let costruzionespoggetto = [];
 let scudispoggetto =  [];
-let primooggettodentrosp = [];
-let secondooggettodentrosp = [];
-let terzooggettodentrosp = [];
-let quartooggettodentrosp = [];
-let quintooggettodentrosp = [];
+let numerooggettidentrosp = [];
+let oggettidentrosp = []
 let costruzionesezioneunooggetto = [];
 let scudisezioneunooggetto = [];
-let primooggettodentrosezioneuno = [];
-let secondooggettodentrosezioneuno = [];
-let terzooggettodentrosezioneuno = [];
-let quartooggettodentrosezioneuno = [];
-let quintooggettodentrossezioneuno = [];
+let numerooggettidentrosezioneuno = [];
+let oggettidentrosezioneuno = [];
 let costruzionesezionedueoggetto = [];
 let scudisezionedueoggetto = [];
-let primooggettodentrosezionedue = [];
-let secondooggettodentrosezionedue = [];
-let terzooggettodentrosezionedue = [];
-let quartooggettodentrosezionedue = [];
-let quintooggettodentrossezionedue = [];
+let numerooggettidentrosezionedue = [];
+let oggettidentrosezionedue = [];
 let costruzionesezionetreoggetto = [];
 let scudisezionetreoggetto = [];
-let primooggettodentrosezionetre = [];
-let secondooggettodentrosezionetre = [];
-let terzooggettodentrosezionetre = [];
-let quartooggettodentrosezionetre = [];
-let quintooggettodentrossezionetre = [];
+let numerooggettidentrosezionetre = [];
+let oggettidentrosezionetre = [];
 let posizionexoggetto = [];
 let posizioneyoggetto = [];
 let posizionezoggetto = [];
@@ -269,23 +257,41 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                                      debugarray[1]="due";
                                                                                                                                                                                                                                      debugarray[10]="undici";
                                                                                                                                                                                                                                      } // fine pianeti
-                                                                                                                                                          numogg=pianeta;
                                                                                                                                                           for (spiderman=pianeta; spiderman<(numerogiocatori[codicepartita]+pianeta); spiderman++) { // astronavi
+                                                                                                                                                                                                                                                   // Spiderman-pianeta sarà il numero del giocatore per poter assegnare il proprietario
+                                                                                                                                                                                                                                                   ultimaastronave++;
+                                                                                                                                                                                                                                                   stringa=Number(ultimaastronave);
+                                                                                                                                                                                                                                                   for (geppo=stringa.lenght;geppo<4;geppo++) stringa="0"+stringa;
+                                                                                                                                                                                                                                                   stringa="a"+stringa;
+                                                                                                                                                                                                                                                   tipooggetto="Astronave";
+                                                                                                                                                                                                                                                   nomeoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=stringa;                                                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                                   energiaoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=50;
+                                                                                                                                                                                                                                                   costruzionespoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]="s";
+                                                                                                                                                                                                                                                   primooggettodentrosp[pianeta+MAX_OGGETTI_PER_PARTITA*codicepartita]="s00"+numgioc;
+                                                                                                                                                                                                                                                                                   costruzionesezioneunooggetto[pianeta+MAX_OGGETTI_PER_PARTITA*codicepartita]="s";
+                                                                                                                                                                                                                                                                                   costruzionesezionedueoggetto[pianeta+MAX_OGGETTI_PER_PARTITA*codicepartita]="s";
+                                                                                                                                                                                                                                                                                   costruzionesezionetreoggetto[pianeta+MAX_OGGETTI_PER_PARTITA*codicepartita]="s";
+                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                                                              
+                                                                                                                                                                                                                                                   proprietariooggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=giocatore[spiderman-pianeta+12*codicepartita];
+                                                                                                                                                                                                                                                   } // fine astronavi
+                                                                                                                                                          numogg=spiderman;
+                                                                                                                                                          for (spiderman=numogg; spiderman<(numerogiocatori[codicepartita]+numogg); spiderman++) { // caccia
                                                                                                                                                                                                                                                    // Spiderman-pianeta sarà il numero del giocatore per poter assegnare il proprietario
                                                                                                                                                                                                                                                    // numogg comterrà il primo indice libero per la nuova astronave
                                                                                                                                                                                                                                                    for (urca=0;urca<2;urca++) {
-                                                                                                                                                                                                                                                                              ultimaastronave++;
-                                                                                                                                                                                                                                                                              stringa=Number(ultimaastronave);
+                                                                                                                                                                                                                                                                              ultimocaccia++;
+                                                                                                                                                                                                                                                                              stringa=Number(ultimocaccia);
                                                                                                                                                                                                                                                                               for (geppo=stringa.lenght;geppo<4;geppo++) stringa="0"+stringa;
                                                                                                                                                                                                                                                                               stringa="a"+stringa;
                                                                                                                                                                                                                                                                               nomeoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=stringa;
-                                                                                                                                                                                                                                                                              // QUI assegnare tutti i valori dell'astronave
-                                                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                                                              // QUI assegnare tutti i valori del caccia
                                                                                                                                                                                                                                                                               
                                                                                                                                                                                                                                                                               proprietariooggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=giocatore[spiderman-pianeta+12*codicepartita];
                                                                                                                                                                                                                                                                               numogg++;
                                                                                                                                                                                                                                                                               }
-                                                                                                                                                                                                                                                   } // fine astronavi
+                                                                                                                                                                                                                                                   } // fine caccia
                                                                                                                                                           // fine pianeti, serre, soldati, caccia, astronavi
                                                                                                                                                           // fine nuova partita
                                                                                                                                                           ws.close();
