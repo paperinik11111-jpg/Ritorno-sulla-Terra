@@ -10,6 +10,7 @@ let MAX_GIOCATORI = 0;
 const MAX_OGGETTI_PER_PARTITA = 1000;
 let codicepartita;
 let numerogiocatori = [];
+let numerooggetti = [];
 let giocatore = [];
 let numgioc;
 let controllo;
@@ -425,7 +426,8 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                  movimentoxoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=Math.floor(Math.random() * 100);
                                                                                                                                                                                                                  movimentoyoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=Math.floor(Math.random() * 100);
                                                                                                                                                                                                                  movimentozoggetto[spiderman+MAX_OGGETTI_PER_PARTITA6*codicepartita]=Math.floor(Math.random() * 100);
-                                                                                                                                                                                                                 } // fine asteroidi 
+                                                                                                                                                                                                                 } // fine asteroidi
+                                                                                                                                                          numerooggetti[codicepartita]=spiderman;
                                                                                                                                                           // fine nuova partita
                                                                                                                                                           ws.close();
                                                                                                                                                           return;
