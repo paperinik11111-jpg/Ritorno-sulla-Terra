@@ -390,6 +390,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                           limite=numerogiocatori[codicepartita]+spiderman;
                                                                                                                                                           pianeta=spiderman;
                                                                                                                                                           numogg=0;
+                                                                                                                                                          debugdue=limite;
                                                                                                                                                           for (spiderman=pianeta; spiderman<limite; spiderman++) { // asteroidi
                                                                                                                                                                                                                  tipooggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]="Asteroide";
                                                                                                                                                                                                                  numogg++;
