@@ -447,6 +447,14 @@ const RAGGIO_NAVE = 1.4;
 const RAGGIO_LASER = 0.4;
 
 setInterval(() => {
+  const mem = process.memoryUsage();
+  const heapUsedMB = Math.round((mem.heapUsed / 1024 / 1024) * 100) / 100;
+  const rssMB = Math.round((mem.rss / 1024 / 1024) * 100) / 100;
+  
+  console.log(`[RAM] Heap: ${heapUsedMB} MB | RSS (Totale): ${rssMB} MB / 512 MB`);
+}, 2000);
+
+setInterval(() => {
     const ora = Date.now();
     const listaId = Object.keys(giocatori);
     if (listaId.length === 0) return;
