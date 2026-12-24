@@ -595,8 +595,9 @@ setInterval(() => {
     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
         if (client.readyState === WebSocket.OPEN) {
             client.send(statoStanza = statoMondo);
-          if (client.username === "Pippo") {
-            client.send("Messaggio personale solo per Pippo...");
+if (client.username === "Pippo") {
+    client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da Pippo" }));
+}
                                           }
         } // fine manda la situazione ai giocatori
     });
