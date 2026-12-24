@@ -595,13 +595,13 @@ setInterval(() => {
     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
         if (client.readyState === WebSocket.OPEN) {
             client.send(statoStanza = statoMondo);
-if (client.username === "Pippo") {
+if (client.username === "Pippo") { // giocatore Pippo
     client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da Pippo" }));
-}
-                                          }
-        } // fine manda la situazione ai giocatori
-    });
+                                          } // fine giocatore Pippo
+        }
+    });  // fine manda la situazione ai giocatori
 }, 1000 / TICK_RATE);
+
 
 serverHttp.listen(PORTA, () => {
     console.log(`Server avviato sulla porta ${PORTA}`);
