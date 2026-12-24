@@ -167,8 +167,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                  return;
                                                                                                                                                                  }
 
-                                                                                                                    const usernameVerificato = messaggioweb.username;
-                                                                     
+                                                                                                                    const usernameVerificato = messaggioweb.username;                                                                     
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
