@@ -90,13 +90,6 @@ const giocatori = {};
 let laserAttivi = [];
 let prossimoIdLaser = 1;
 
-function inviaAGiocatore(username, oggettoDaInviare) {
-    const socketGiocatore = giocatoriConnessi.get(username);
-
-    if (socketGiocatore && socketGiocatore.readyState === WebSocket.OPEN) {
-        socketGiocatore.send(JSON.stringify(oggettoDaInviare));
-    }
-}
 
 // Verifica la firma del token generato da PHP
 function verificaTokenPHP(token) {
@@ -592,17 +585,20 @@ setInterval(() => {
         if (colpito || laser.vita <= 0) laserAttivi.splice(i, 1);
     }
 
-    // 4. Invio stato a tutti i giocatori
+    // 4. Invio stato a tutti} i giocatori
     const statoMondo = JSON.stringify({
         tipo: 'aggiornamento',
         giocatori: giocatori,
         laser: laserAttivi
     });
 
-    wss.clients.forEach((client) => {
+    wss.clients.forEach((client) => { // Manda la situazione ai giocatori
         if (client.readyState === WebSocket.OPEN) {
             client.send(statoStanza = statoMondo);
-        }
+          if (client.username === "Pippo") {
+            client.send("Messaggio personale solo per Pippo...");
+                                          }
+        } // fine manda la situazione ai giocatori
     });
 }, 1000 / TICK_RATE);
 
