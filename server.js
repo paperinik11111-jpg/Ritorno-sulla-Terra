@@ -73,8 +73,8 @@ let azioneincorsooggetto = [];
 let orainizioazioneoggetto = [];
 let oggettochelocontiene = [];
 let proprietariooggetto = [];
-let oggettoxz = [];
-let oggettoyx = [];
+let rotazioneoggettoxy = [];
+let rotazioneoggettoxz = [];
 
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
