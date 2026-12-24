@@ -91,6 +91,14 @@ const giocatori = {};
 let laserAttivi = [];
 let prossimoIdLaser = 1;
 
+function inviaAGiocatore(username, oggettoDaInviare) {
+    const socketGiocatore = giocatoriConnessi.get(username);
+
+    if (socketGiocatore && socketGiocatore.readyState === WebSocket.OPEN) {
+        socketGiocatore.send(JSON.stringify(oggettoDaInviare));
+    }
+}
+
 // Verifica la firma del token generato da PHP
 function verificaTokenPHP(token) {
                                  if (!token || typeof token !== 'string') return null;
