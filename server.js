@@ -1,6 +1,7 @@
 const http = require('http');
 const WebSocket = require('ws');
 const crypto = require('crypto');
+const giocatoriConnessi = new Map();
 
 // Render assegna automaticamente la porta tramite process.env.PORT
 const PORTA = process.env.PORT || 8080;
