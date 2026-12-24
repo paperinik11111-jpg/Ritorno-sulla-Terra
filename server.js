@@ -168,10 +168,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                  }
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
-                                                                                     usernameGiocatore = usernameVerificato;
-                                                                                     ws.username = usernameVerificato; // <-- AGGIUNTO: utile anche per i cicli forEach
-                                                                                     giocatoriConnessi.set(usernameVerificato, ws); // <-- AGGIUNTO: salva nella rubrica!
-
+                                                                     
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
