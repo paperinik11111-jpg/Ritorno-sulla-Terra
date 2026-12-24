@@ -168,7 +168,6 @@ wss.on('connection', (ws) => {
                                                                                                                                                                  }
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
-                                                                                                                    ws.username = usernameVerificato;
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
@@ -456,7 +455,8 @@ wss.on('connection', (ws) => {
                                                                                                                                                         }
 
                                                                                                                       clearTimeout(timeoutAuth);
-                                                                                                                      usernameGiocatore = usernameVerificato;
+                                                                                                                      usernameGiocatore = usernameVerificato;                                                                     
+                                                                                                                      ws.username = usernameVerificato;
 
                                                                                                                       // sostituito Math.random() * 0xffffff, con 0x99FF33
                                                                                                                       const nuovaNave = {
