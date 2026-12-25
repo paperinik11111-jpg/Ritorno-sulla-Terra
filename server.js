@@ -12,6 +12,7 @@ let codicepartita;
 let numerogiocatori = [];
 let numerooggetti = [];
 let giocatore = [];
+let numeropartite=0;
 let numgioc;
 let controllo;
 let cx;
@@ -75,7 +76,7 @@ let oggettochelocontiene = [];
 let proprietariooggetto = [];
 let rotazioneoggettoxy = [];
 let rotazioneoggettoxz = [];
-let partita = [];
+let stringapartita = [];
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
@@ -163,6 +164,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
+                                                                                                                                                          numeropartite++;
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          numerogiocatori[codicepartita]=Number(action.slice(11,12));
@@ -277,7 +279,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                                                                                                                    scudisezionedueoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
                                                                                                                                                                                                                                                    numerooggettidentrosezionedue[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=1;
                                                                                                                                                                                                                                                    numcaccia++;
-                                                                                                                                                                                                                                                   stringa=String(numcaccia);
+                                                                                                                                                                              2                                                                     stringa=String(numcaccia);
                                                                                                                                                                                                                                                    for (geppo=stringa.length;geppo<4;geppo++) stringa="0"+stringa;
                                                                                                                                                                                                                                                    oggettidentrosezionedue[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]="c"+stringa;
                                                                                                                                                                                                                                                    scudisezionetreoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
@@ -316,7 +318,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                                                                                                            costruzionesezioneunooggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]="n";
                                                                                                                                                                                                                                            costruzionesezionedueoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]="n";
                                                                                                                                                                                                                                            costruzionesezionetreoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]="n";                                                                                                                                                                                                                                                   
-                                                                                                                                                                                                                                           energonoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
+                                                                                                                                                                               2                                                            energonoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
                                                                                                                                                                                                                                            scudispoggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
                                                                                                                                                                                                                                            scudisezioneunooggetto[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
                                                                                                                                                                                                                                            numerooggettidentrosezioneuno[numogg+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
@@ -354,7 +356,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                                                                                 ultimosoldato[codicepartita]++;
                                                                                                                                                                                                                 stringa=String(ultimosoldato[codicepartita]);
                                                                                                                                                                                                                 for (geppo=stringa.length;geppo<4;geppo++) stringa="0"+stringa;
-                                                                                                                                                                                                                stringa="s"+stringa;
+                                                                                                                                                                                2                                stringa="s"+stringa;
                                                                                                                                                                                                                 nomeoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=stringa;                                                                                                                                                                                                                                                     
                                                                                                                                                                                                                 energiaoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=50;
                                                                                                                                                                                                                 costruzionespoggetto[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]="s";
@@ -450,6 +452,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                       clearTimeout(timeoutAuth);
                                                                                                                       usernameGiocatore = usernameVerificato;                                                                     
                                                                                                                       ws.username = usernameVerificato;
+                                                                                                                      ws.partita = codicepartita;
 
                                                                                                                       // sostituito Math.random() * 0xffffff, con 0x99FF33
                                                                                                                       const nuovaNave = { // Crea una nuova astronave, da cancellare
@@ -592,14 +595,27 @@ setInterval(() => {
         laser: laserAttivi
     });
 
+  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
+                                           stringa=String(numerogiocatori[spiderman]);
+                                           if (stringa.length===1) stringa="0"+stringa;
+                                           stringapartita[spiderman]=stringa;
+                                           for (geppo=0;geppo<numerogiocatori[spiderman];geppo++) { // per ogni giocatore della partita
+                                                                                                  // lista giocatori
+                                                                                                  stringa=giocatore[geppo+12*spiderman];
+                                                                                                  for (pianeta=stringa.length;pianeta<20;pianeta++) {
+                                                                                                                                                    stringa=stringa+ " ";
+                                                                                                                                                    }
+                                                                                                  stringapartita[spiderman]=stringapartita[spiderman]+stringa;
+                                                                                                  // fine lista giocatori
+                                                                                                  } // fine per ogni giocatore della partita
+                                              } // fine per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
+    
     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
-        if (client.readyState === WebSocket.OPEN) {
-            client.send(statoStanza = statoMondo);
-if (client.username === "Pippo") { // giocatore Pippo
-    client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da Pippo" }));
-                                          } // fine giocatore Pippo
-        }
-    });  // fine manda la situazione ai giocatori
+                                    if (client.readyState === WebSocket.OPEN) {
+                                                                              client.send(statoStanza = statoMondo); // sarà da cancellare             
+                                                                              client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da "+client.username+":"+stringapartita[client.partita]})); // esempio, poi dovrà mandare la stringa partita personale
+                                                                              }
+                                    });  // fine manda la situazione ai giocatori
 }, 1000 / TICK_RATE);
 
 
