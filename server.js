@@ -139,7 +139,7 @@ function oraattuale(data = new Date()) {
                                        return `${ore}${minuti}${secondi}`;
                                        }
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws) => { // Connessione
                              let usernameGiocatore = null;
                              dubgsei="Connessione avvenuta";
 
@@ -147,18 +147,18 @@ wss.on('connection', (ws) => {
                                                                   if (!usernameGiocatore) ws.close(4001, 'Autenticazione scaduta');
                                                                   }, 5000);
 
-                              ws.on('message', (messaggio) => {
-                                                              try {
+                              ws.on('message', (messaggio) => { // messaggio ricevuto
+                                                              try { // try
                                                                   const dati = JSON.parse(messaggio);
 
                                                                    // LOGIN CON TOKEN PHP
-                                                                   if (dati.tipo === 'login' && !usernameGiocatore) {
+                                                                   if (dati.tipo === 'login' && !usernameGiocatore) { // login
                                                                                                                     const messaggioweb = verificaTokenPHP(dati.token);
-                                                                                                                    if (!messaggioweb || !messaggioweb.username) {
+                                                                                                                    if (!messaggioweb || !messaggioweb.username) { // errore
                                                                                                                                                                  ws.send(JSON.stringify({ tipo: 'errore', testo: 'Sessione non valida. Rifai il login sul sito.' }));
                                                                                                                                                                  ws.close();
                                                                                                                                                                  return;
-                                                                                                                                                                 }
+                                                                                                                                                                 } // fine errore
 
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
@@ -430,7 +430,7 @@ wss.on('connection', (ws) => {
                                                                                                                                                                                                                  } // fine asteroidi
                                                                                                                                                           numerooggetti[codicepartita]=spiderman;
                                                                                                                                                           // fine nuova partita
-                                                                                                                                                          ws.close();
+                                                                                                                                                          ws.close(); // Chiusura connessione
                                                                                                                                                           return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
                                                                      
@@ -452,20 +452,20 @@ wss.on('connection', (ws) => {
                                                                                                                       ws.username = usernameVerificato;
 
                                                                                                                       // sostituito Math.random() * 0xffffff, con 0x99FF33
-                                                                                                                      const nuovaNave = {
+                                                                                                                      const nuovaNave = { // Crea una nuova astronave, da cancellare
                                                                                                                                         id: usernameGiocatore,
                                                                                                                                         x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
                                                                                                                                         ultimoSparo: 0,
                                                                                                                                         colore: 0x99FF33,
                                                                                                                                         input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
-                                                                                                                                        };
+                                                                                                                                        }; // fine crea una nuova astronave, da cancellare
                                                                                                                       rigeneraNave(nuovaNave);
                                                                                                                       giocatori[usernameGiocatore] = nuovaNave;
 
                                                                                                                       console.log(`Entrato: ${usernameGiocatore}`);
                                                                                                                       ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 9)+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
                                                                                                                       return;
-                                                                                                                      }
+                                                                                                                      } // fine login
 
             // COMANDI DI VOLO
             if (dati.tipo === 'input' && usernameGiocatore && giocatori[usernameGiocatore]) {
