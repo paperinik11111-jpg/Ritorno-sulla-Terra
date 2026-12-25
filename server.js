@@ -75,7 +75,7 @@ let oggettochelocontiene = [];
 let proprietariooggetto = [];
 let rotazioneoggettoxy = [];
 let rotazioneoggettoxz = [];
-
+let partita = [];
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
