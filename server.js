@@ -612,12 +612,12 @@ setInterval(() => { // 20 volte al secondo
                                                                          stringapartita[spiderman]=stringa;
                                                                          for (geppo=0;geppo<numerogiocatori[spiderman];geppo++) { // per ogni giocatore della partita
                                                                                                                                 // lista giocatori
-                                                                                                                                if (statogiocatore[geppo+12*spiderman]==="g" { // il giocatore non è eliminato
-                                                                                                                                                                             stringa=giocatore[geppo+12*spiderman];
-                                                                                                                                                                             for (pianeta=stringa.length;pianeta<20;pianeta++) {
-                                                                                                                                                                                                                               stringa=stringa+ " ";
-                                                                                                                                                                                                                               }
-                                                                                                                                                                             stringapartita[spiderman]=stringapartita[spiderman]+stringa;
+                                                                                                                                if (statogiocatore[geppo+12*spiderman]==="g") { // il giocatore non è eliminato
+                                                                                                                                                                              stringa=giocatore[geppo+12*spiderman];
+                                                                                                                                                                              for (pianeta=stringa.length;pianeta<20;pianeta++) {
+                                                                                                                                                                                                                                stringa=stringa+ " ";
+                                                                                                                                                                                                                                }
+                                                                                                                                                                              stringapartita[spiderman]=stringapartita[spiderman]+stringa;
                                                                                                                                                                              }// fine il giocatore non è eliminato
                                                                                                                                  // fine lista giocatori
                                                                                                                                 } // fine per ogni giocatore della partita
