@@ -12,6 +12,7 @@ let codicepartita; // Contiene il numero della partita, da 0 a 9, per il momento
 let numerogiocatori = []; // Numero di giocatori delle partite da 0 a 9
 let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
 let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
+let statogiocatore = []: // g = in gioco, e = eliminato
 let numeropartite=0; // Numero di partite in corso
 let numgioc;
 let controllo;
