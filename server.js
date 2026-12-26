@@ -14,6 +14,8 @@ let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
 let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
 let statogiocatore = []; // g = in gioco, e = eliminato
 let numeropartite=0; // Numero di partite in corso
+let lapartita=[];
+let ilgiocatore=[];
 let numgioc;
 let controllo;
 let cx;
@@ -78,6 +80,7 @@ let proprietariooggetto = [];
 let rotazioneoggettoxy = [];
 let rotazioneoggettoxz = [];
 let stringapartita = [];
+let stringapersonale = [];
 
 // Crea un server HTTP base (serve a Render per verificare che il server sia vivo)
 const serverHttp = http.createServer((req, res) => {
@@ -625,7 +628,17 @@ setInterval(() => { // 20 volte al secondo
     
                     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
                                                     if (client.readyState === WebSocket.OPEN) { // solo se connesso
-                                                                                              client.send(statoStanza = statoMondo); // sarà da cancellare             
+                                                                                              client.send(statoStanza = statoMondo); // sarà da cancellare
+                                                                                              for (spiderman=0;spiderman<numeropartite;spiderman++) { // cerca il giocatore
+                                                                                                                                                    for (geppo=0;geppo<12;geppo++) {
+                                                                                                                                                                                   if (giocatore[spiderman*12+geppo]===client.username) { // trovato
+                                                                                                                                                                                                                                        lapartita=spiderman;
+                                                                                                                                                                                                                                        ilgiocatore=geppo;
+                                                                                                                                                                                                                                        geppo=12;
+                                                                                                                                                                                                                                        spiderman=numeropartite;
+                                                                                                                                                                                                                                        } // fine trovato
+                                                                                                                                                                                   }
+                                                                                                                                                    } // fine cerca il giocatore
                                                                                               client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da "+client.username+":"+stringapartita[client.partita]})); // esempio, poi dovrà mandare la stringa partita personale
                                                                                               } // fine solo se connesso
                                                     });  // fine manda la situazione ai giocatori
