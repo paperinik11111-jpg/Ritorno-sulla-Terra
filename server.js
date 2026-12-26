@@ -123,6 +123,13 @@ function distanza3D(obj1, obj2) {
                                 return Math.sqrt(dx * dx + dy * dy + dz * dz);
                                 }
 
+function distanza(ogg1, ogg2) {
+                              const dx = posizioneoggettox[ogg1] - posizioneoggettox[ogg2];
+                              const dy = posizioneoggettoy[ogg1] - posizioneoggettoy[ogg2];
+                              const dz = posizioneoggettoz[ogg1] - posizioneoggettoz[ogg2];
+                              return Math.sqrt(dx * dx + dy * dy + dz * dz);
+                              }
+
 function rigeneraNave(nave) {
                             nave.x = (Math.random() - 0.5) * 40;
                             nave.y = 2 + Math.random() * 10;
