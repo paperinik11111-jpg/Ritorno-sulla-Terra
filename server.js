@@ -488,7 +488,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                     debugotto = "ERRORE: " + errore.message; // Così lo leggi subito nella pagina HTTP!
                                                                                     console.error(errore);
                                                                                     } // fine se c'è un errore
-              });
+              }); // fine messaggio ricevuto
 
   ws.on('close', () => { // Richiesta disconnessione
                        clearTimeout(timeoutAuth);
@@ -497,7 +497,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                               delete giocatori[usernameGiocatore];
                                                                               }
                         }); // fine richiesta disconnessione
-});
+}); // fine connessione
 
 // CICLO DI GIOCO A 20 Hz
 const TICK_RATE = 20;
