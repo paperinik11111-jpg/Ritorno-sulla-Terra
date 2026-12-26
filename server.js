@@ -167,7 +167,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                                  ws.close();
                                                                                                                                                                  return;
                                                                                                                                                                  } // fine errore
-
+                                                                                                                    // Se arriva qui il login è avvenuto con successo
                                                                                                                     const usernameVerificato = messaggioweb.username;
                                                                                                                     let action = messaggioweb.azione || 'nessuna azione';
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
@@ -442,19 +442,20 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                           ws.close(); // Chiusura connessione
                                                                                                                                                           return;
                                                                                                                                                           } // fine richiesta di inizio nuova partita
-                                                                     
-                                                                                                                    if (Object.keys(giocatori).length >= MAX_GIOCATORI) {
+
+                                                                                                                    // Siamo ancora dentro login avvenuto con successo
+                                                                                                                    if (Object.keys(giocatori).length >= MAX_GIOCATORI) { // tutti i clients già connessi
                                                                                                                                                                         ws.send(JSON.stringify({ tipo: 'errore', testo: 'La stanza è piena. Riprova tra poco!' }));
                                                                                                                                                                         ws.close();
                                                                                                                                                                         return;
-                                                                                                                                                                        }
+                                                                                                                                                                        } // fine tutti i clients già connessi
 
                                                                                                                      // Evita doppi accessi con lo stesso account
-                                                                                                                     if (giocatori[usernameVerificato]) {
+                                                                                                                     if (giocatori[usernameVerificato]) { // esiste già la nave di esempio
                                                                                                                                                         ws.send(JSON.stringify({ tipo: 'errore', testo: 'Questo utente è già in partita!' }));
                                                                                                                                                         ws.close();
                                                                                                                                                         return;
-                                                                                                                                                        }
+                                                                                                                                                        } // fine esiste già la nave di esempio
 
                                                                                                                       clearTimeout(timeoutAuth);
                                                                                                                       usernameGiocatore = usernameVerificato;                                                                     
@@ -462,38 +463,40 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                       ws.partita = codicepartita;
 
                                                                                                                       // sostituito Math.random() * 0xffffff, con 0x99FF33
-                                                                                                                      const nuovaNave = { // Crea una nuova astronave, da cancellare
+                                                                                                                      const nuovaNave = { // Crea una nuova astronave di esempio
                                                                                                                                         id: usernameGiocatore,
                                                                                                                                         x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
                                                                                                                                         ultimoSparo: 0,
                                                                                                                                         colore: 0x99FF33,
                                                                                                                                         input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
-                                                                                                                                        }; // fine crea una nuova astronave, da cancellare
+                                                                                                                                        }; // fine crea una nuova astronave di esempio
                                                                                                                       rigeneraNave(nuovaNave);
-                                                                                                                      giocatori[usernameGiocatore] = nuovaNave;
+                                                                                                                      giocatori[usernameGiocatore] = nuovaNave; // salva la nave di esempio
 
                                                                                                                       console.log(`Entrato: ${usernameGiocatore}`);
                                                                                                                       ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 9)+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
                                                                                                                       return;
                                                                                                                       } // fine login
 
-            // COMANDI DI VOLO
-            if (dati.tipo === 'input' && usernameGiocatore && giocatori[usernameGiocatore]) {
-                giocatori[usernameGiocatore].input = dati.tasti;
-            }
-        } catch (errore) {
-    debugotto = "ERRORE: " + errore.message; // Così lo leggi subito nella pagina HTTP!
-    console.error(errore);
-}
-    });
+                                                                   // Siamo ancora dentro try
 
-    ws.on('close', () => {
-        clearTimeout(timeoutAuth);
-        if (usernameGiocatore && giocatori[usernameGiocatore]) {
-            console.log(`Uscito: ${usernameGiocatore}`);
-            delete giocatori[usernameGiocatore];
-        }
-    });
+                                                                   // COMANDI DI VOLO
+                                                                   if (dati.tipo === 'input' && usernameGiocatore && giocatori[usernameGiocatore]) { // C'è un comando inviato dal giocatore
+                                                                                                                                                   giocatori[usernameGiocatore].input = dati.tasti;
+                                                                                                                                                   } // fine c'è un comando del giocatore
+                                                                   } catch (errore) { // try finito, adesso se c'è un errore
+                                                                                    debugotto = "ERRORE: " + errore.message; // Così lo leggi subito nella pagina HTTP!
+                                                                                    console.error(errore);
+                                                                                    } // fine se c'è un errore
+              });
+
+  ws.on('close', () => { // Richiesta disconnessione
+                       clearTimeout(timeoutAuth);
+                       if (usernameGiocatore && giocatori[usernameGiocatore]) {
+                                                                              console.log(`Uscito: ${usernameGiocatore}`);
+                                                                              delete giocatori[usernameGiocatore];
+                                                                              }
+                        }); // fine richiesta disconnessione
 });
 
 // CICLO DI GIOCO A 20 Hz
