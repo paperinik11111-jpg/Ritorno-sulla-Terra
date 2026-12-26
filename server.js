@@ -8,11 +8,11 @@ const PORTA = process.env.PORT || 8080;
 const CHIAVE_SEGRETA = "Grandegiocorstm";
 let MAX_GIOCATORI = 0;
 const MAX_OGGETTI_PER_PARTITA = 1000;
-let codicepartita;
-let numerogiocatori = [];
-let numerooggetti = [];
-let giocatore = [];
-let numeropartite=0;
+let codicepartita; // Contiene il numero della partita, da 0 a 9, per il momento solamente la partita 0
+let numerogiocatori = []; // Numero di giocatori delle partite da 0 a 9
+let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
+let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
+let numeropartite=0; // Numero di partite in corso
 let numgioc;
 let controllo;
 let cx;
@@ -28,9 +28,9 @@ let geppo;
 let diffx;
 let diffy;
 let diffz;
-let ultimaastronave= [];
-let ultimocaccia= [];
-let ultimosoldato= [];
+let ultimaastronave= []; // nome dell'ultima astronave
+let ultimocaccia= []; // nome dell'ultimo caccia
+let ultimosoldato= []; // nome dell'ultimo soldato
 let numcaccia;
 let limite;
 let movimentoxoggetto = [];
