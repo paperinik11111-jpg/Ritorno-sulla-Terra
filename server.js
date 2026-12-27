@@ -133,7 +133,7 @@ function distanza3D(obj1, obj2) {
 
 
 function trovaidoggetto (partita,oggetto) {
-                                          for (let spidy=partita*MAX_OGGETTI_PER_PARTITA; spidy<(partita*MAX_OGGETTI_PER_PARTITA+numerooggetti[partita];spidy++) if (oggetto===nomeoggetto[spidy]) return spidy;
+                                          for (let spidy=partita*MAX_OGGETTI_PER_PARTITA; spidy<(partita*MAX_OGGETTI_PER_PARTITA+numerooggetti[partita]);spidy++) if (oggetto===nomeoggetto[spidy]) return spidy;
                                           return -1;
                                           }
 
