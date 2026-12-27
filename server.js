@@ -697,7 +697,7 @@ setInterval(() => { // 20 volte al secondo
                                                                                               let stringavista=String(numerooggettivisti);
                                                                                               for (let hh=stringavista.leng6th;hh<4;hh++) stringavista=" "+stringavista;
                                                                                               stringapersonale=stringavista+stringapersonale;
-                                                                                              client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da "+client.username+":"+stringapartita[client.partita]})); // esempio, poi dovrà mandare la stringa partita personale
+                                                                                              client.send(JSON.stringify({ tipo: "agg", testo: "oggetti visibili da "+client.username+":"+stringapartita[client.partita]+stringapersonale})); // esempio, poi dovrà mandare la stringa partita personale
                                                                                               } // fine solo se connesso
                                                     });  // fine manda la situazione ai giocatori
                   }, 1000 / TICK_RATE); // fine 20 volte al secondo
