@@ -21,7 +21,7 @@ let cgs="";
 let numerooggettivisti=0;
 let numgioc;
 let controllo;
-let cx;2
+let cx;
 let cy;
 let cz;
 let pianeta;
