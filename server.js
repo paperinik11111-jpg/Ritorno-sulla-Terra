@@ -644,6 +644,7 @@ setInterval(() => { // 20 volte al secondo
                                                                                                                                                     } // fine cerca il giocatore
                                                                                               stringapersonale="";
                                                                                               glioggettiposseduti="";
+                                                                                              numerooggettivisti=0;
                                                                                               cgs=String(ilgiocatore);
                                                                                               if (cgs.length===1) cgs="0"+cgs;
                                                                                               for (spiderman=lapartita*MAX_OGGETTI_PER_PARTITA;spiderman<(lapartita*MAX_OGGETTI_PER_PARTITA+numerooggetti[lapartita]);spiderman++) { // per ogni oggetto                                                                                                                                                                                                                              
