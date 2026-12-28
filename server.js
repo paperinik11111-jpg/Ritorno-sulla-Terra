@@ -100,7 +100,8 @@ let laserAttivi = [];
 let prossimoIdLaser = 1;
 
 
-// Verifica la firma del token generato da PHPfunction verificaTokenPHP(token) {
+// Verifica la firma del token generato da PHP
+function verificaTokenPHP(token) {
     if (!token || typeof token !== 'string') { console.log("ERRORE TOKEN: vuoto"); return null; }
     const parti = token.split('.');
     if (parti.length !== 2) { console.log("ERRORE TOKEN: formato errato"); return null; }
