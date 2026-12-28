@@ -100,29 +100,29 @@ let laserAttivi = [];
 let prossimoIdLaser = 1;
 
 
-// Verifica la firma del token generato da PHP
-function verificaTokenPHP(token) {
-                                 if (!token || typeof token !== 'string') return null;
-                                 const parti = token.split('.');
-                                 if (parti.length !== 2) return null;
+// Verifica la firma del token generato da PHPfunction verificaTokenPHP(token) {
+    if (!token || typeof token !== 'string') { console.log("ERRORE TOKEN: vuoto"); return null; }
+    const parti = token.split('.');
+    if (parti.length !== 2) { console.log("ERRORE TOKEN: formato errato"); return null; }
 
-                                 const [payload, firmaRicevuta] = parti;
-                                 const firmaAttesa = crypto
-                                 .createHmac('sha256', CHIAVE_SEGRETA)
-                                 .update(payload)
-                                 .digest('hex');
+    const [payload, firmaRicevuta] = parti;
+    const firmaAttesa = crypto
+        .createHmac('sha256', CHIAVE_SEGRETA)
+        .update(payload)
+        .digest('hex');
 
-                                 if (firmaRicevuta !== firmaAttesa) return null;
+    if (firmaRicevuta !== firmaAttesa) { console.log("ERRORE TOKEN: firma non valida (CHIAVE_SEGRETA diversa!)"); return null; }
 
-                                 try {
-                                     const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
-                                     if (dati.scadenza < Math.floor(Date.now() / 1000)) return null;
-                                     return dati;
-                                    }
-                          catch (e) {
-                                    return null;
-                                    }
-                                  }
+    try {
+        const dati = JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
+        if (dati.scadenza < Math.floor(Date.now() / 1000)) { console.log("ERRORE TOKEN: scaduto!"); return null; }
+        return dati;
+    } catch (e) {
+        console.log("ERRORE TOKEN: JSON non valido", e);
+        return null;
+    }
+}
+
 
 function distanza3D(obj1, obj2) {
                                 const dx = obj1.x - obj2.x;
