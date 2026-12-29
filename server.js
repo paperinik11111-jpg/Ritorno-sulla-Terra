@@ -97,8 +97,6 @@ const serverHttp = http.createServer((req, res) => {
 const wss = new WebSocket.Server({ server: serverHttp });
 
 const giocatori = {};
-let laserAttivi = [];
-let prossimoIdLaser = 1;
 
 
 // Verifica la firma del token generato da PHP
@@ -126,12 +124,7 @@ function verificaTokenPHP(token) {
                                   }
 
 
-function distanza3D(obj1, obj2) {
-                                const dx = obj1.x - obj2.x;
-                                const dy = obj1.y - obj2.y;
-                                const dz = obj1.z - obj2.z;
-                                return Math.sqrt(dx * dx + dy * dy + dz * dz);
-                                }
+
 
 
 function trovaidoggetto (partita,oggetto) {
@@ -147,14 +140,6 @@ function distanza(ogg1, ogg2) {
                               return Math.sqrt(dx * dx + dy * dy + dz * dz);
                               }
 
-function rigeneraNave(nave) {
-                            nave.x = (Math.random() - 0.5) * 40;
-                            nave.y = 2 + Math.random() * 10;
-                            nave.z = (Math.random() - 0.5) * 40;
-                            nave.rotY = Math.random() * Math.PI * 2;
-                            nave.rotX = 0;
-                            nave.hp = 100;
-                            }
 
 function oraattuale(data = new Date()) {
                                        const ore = String(data.getHours()).padStart(2, '0');
@@ -166,7 +151,7 @@ function oraattuale(data = new Date()) {
 
 wss.on('connection', (ws) => { // Connessione
                              let usernameGiocatore = null;
-                             dubgsei="Connessione avvenuta";
+                             debugsei="Connessione avvenuta";
 
                              const timeoutAuth = setTimeout(() => {
                                                                   if (!usernameGiocatore) ws.close(4001, 'Autenticazione scaduta');
@@ -206,7 +191,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                           giocatore[0+12*codicepartita]=usernameVerificato; // memorizza il nickname del primo giocatore (che ha avviato la partita)
                                                                                                                                                           statogiocatore[0+12*codicepartita]="g"; // imposta lo stato del giocatore in gioco
                                                                                                                                                           for (geppo=1;geppo<numerogiocatori[codicepartita];geppo++) { // memorizza i nicknames dei giocatori dal secondo all'ultimo
-                                                                                                                                                                                                                     giocatore[geppo+12*codicepartita]=action.slice(12+20*(geppo-1),12+20*(geppo-1)+20+20*(geppo-1));
+                                                                                                                                                                                                                     giocatore[geppo+12*codicepartita]=action.slice(12+20*(geppo-1),12+20*(geppo-1)+20);
                                                                                                                                                                                                                      giocatore[geppo+12*codicepartita]=giocatore[geppo+12*codicepartita].trim();
                                                                                                                                                                                                                      statogiocatore[geppo+12*codicepartita]="g"; // imposta lo stato del giocatore in gioco
                                                                                                                                                                                                                      } // fine memorizza i nomi dei giocatori dal secondo all'ultimo
@@ -488,26 +473,21 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                         ws.close();
                                                                                                                                                         return;
                                                                                                                                                         } // fine esiste già la nave di esempio
+clearTimeout(timeoutAuth);
+usernameGiocatore = usernameVerificato;
+ws.username = usernameVerificato;
+ws.partita = codicepartita;
 
-                                                                                                                      clearTimeout(timeoutAuth);
-                                                                                                                      usernameGiocatore = usernameVerificato;                                                                     
-                                                                                                                      ws.username = usernameVerificato;
-                                                                                                                      ws.partita = codicepartita;
+// Oggetto leggero per tracciare che l'utente è online e i suoi comandi
+giocatori[usernameGiocatore] = {
+    id: usernameGiocatore,
+    partita: codicepartita,
+    input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
+};
 
-                                                                                                                      // sostituito Math.random() * 0xffffff, con 0x99FF33
-                                                                                                                      const nuovaNave = { // Crea una nuova astronave di esempio
-                                                                                                                                        id: usernameGiocatore,
-                                                                                                                                        x: 0, y: 2, z: 0, rotY: 0, rotX: 0, hp: 100,
-                                                                                                                                        ultimoSparo: 0,
-                                                                                                                                        colore: 0x99FF33,
-                                                                                                                                        input: { avanti: false, indietro: false, sinistra: false, destra: false, su: false, giu: false, spara: false }
-                                                                                                                                        }; // fine crea una nuova astronave di esempio
-                                                                                                                      rigeneraNave(nuovaNave);
-                                                                                                                      giocatori[usernameGiocatore] = nuovaNave; // salva la nave di esempio
-
-                                                                                                                      console.log(`Entrato: ${usernameGiocatore}`);
-                                                                                                                      ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 9)+" ricevuto: "+MAX_GIOCATORI+" Tutto ok" }));
-                                                                                                                      return;
+console.log(`Entrato: ${usernameGiocatore}`);
+ws.send(JSON.stringify({ tipo: 'benvenuto', id: usernameGiocatore, fatto: action.slice(0, 9) + " ricevuto: " + MAX_GIOCATORI + " Tutto ok" }));
+return;
                                                                                                                       } // fine login
 
                                                                    // Siamo ancora dentro try
