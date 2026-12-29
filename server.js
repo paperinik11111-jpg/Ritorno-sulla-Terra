@@ -513,114 +513,15 @@ return;
 
 // CICLO DI GIOCO A 20 Hz
 const TICK_RATE = 20; // frequenza di aggiornamento della situazione
-const VELOCITA_AVANTI = 0.45;
-const VELOCITA_ROTAZIONE = 0.06;
-const VELOCITA_LASER = 1.8;
 const RAGGIO_NAVE = 1.4;
 const RAGGIO_LASER = 0.4;2
 
 
 setInterval(() => { // 20 volte al secondo
-                  const ora = Date.now();
                   const listaId = Object.keys(giocatori);
                   if (listaId.length === 0) return;
 
-                   // 1. Movimento e Laser
-                   for (const id of listaId) { // movimento e laser di esempio
-                                             const nave = giocatori[id];
-                                             const t = nave.input;
-
-                                             if (t.sinistra) nave.rotY += VELOCITA_ROTAZIONE;
-                                             if (t.destra)   nave.rotY -= VELOCITA_ROTAZIONE;
-                                             if (t.su)       nave.rotX += VELOCITA_ROTAZIONE;
-                                             if (t.giu)      nave.rotX -= VELOCITA_ROTAZIONE;
-                                             nave.rotX = Math.max(-1.2, Math.min(1.2, nave.rotX));
-
-                                             const dirX = -Math.sin(nave.rotY) * Math.cos(nave.rotX);
-                                             const dirY = Math.sin(nave.rotX);
-                                             const dirZ = -Math.cos(nave.rotY) * Math.cos(nave.rotX);
-
-                                             let spinta = 0;
-                                             if (t.avanti)   spinta = VELOCITA_AVANTI;
-                                             if (t.indietro) spinta = -VELOCITA_AVANTI * 0.5;
-
-                                             if (spinta !== 0) {
-                                                               nave.x += dirX * spinta;
-                                                               nave.y += dirY * spinta;
-                                                               nave.z += dirZ * spinta;
-                                                               }
-
-                                             if (t.spara && ora - nave.ultimoSparo > 300) {
-                                                                                          nave.ultimoSparo = ora;
-                                                                                          laserAttivi.push({
-                                                                                                           id: 'laser_' + prossimoIdLaser++,
-                                                                                                           proprietario: id,
-                                                                                                           x: nave.x + dirX * 2,
-                                                                                                           y: nave.y + dirY * 2,
-                                                                                                           z: nave.z + dirZ * 2,
-                                                                                                           vx: dirX * VELOCITA_LASER,
-                                                                                                           vy: dirY * VELOCITA_LASER,
-                                                                                                           vz: dirZ * VELOCITA_LASER,
-                                                                                                           vita: 50
-                                                                                                           });
-                                                                                           }
-                                             } // fine movimento e laser di esempio
-
-                  // 2. Collisioni Nave-Nave
-                  for (let i = 0; i < listaId.length; i++) { // per ogni nave di esempio
-                                                           for (let j = i + 1; j < listaId.length; j++) {
-                                                                                                        const naveA = giocatori[listaId[i]];
-                                                                                                        const naveB = giocatori[listaId[j]];
-                                                                                                        const dist = distanza3D(naveA, naveB);
-                                                                                                        const minDist = RAGGIO_NAVE * 2;
-
-                                                                                                        if (dist < minDist && dist > 0) {
-                                                                                                                                        const sovr = (minDist - dist) / 2;
-                                                                                                                                        const nx = (naveA.x - naveB.x) / dist;
-                                                                                                                                        const ny = (naveA.y - naveB.y) / dist;
-                                                                                                                                        const nz = (naveA.z - naveB.z) / dist;
-
-                                                                                                                                        naveA.x += nx * sovr * 1.5; naveA.y += ny * sovr * 1.5; naveA.z += nz * sovr * 1.5;
-                                                                                                                                        naveB.x -= nx * sovr * 1.5; naveB.y -= ny * sovr * 1.5; naveB.z -= nz * sovr * 1.5;
-
-                                                                                                                                        naveA.hp -= 10; naveB.hp -= 10;
-                                                                                                                                        if (naveA.hp <= 0) rigeneraNave(naveA);
-                                                                                                                                        if (naveB.hp <= 0) rigeneraNave(naveB);
-                                                                                                                                        }
-                                                                                                         }
-                                                           } // fine per ogni nave di esempio
-
-                   // 3. Collisioni Laser-Nave
-                   for (let i = laserAttivi.length - 1; i >= 0; i--) { // collisioni laser-navi di esempio
-                                                                     const laser = laserAttivi[i];
-                                                                     laser.x += laser.vx; laser.y += laser.vy; laser.z += laser.vz;
-                                                                     laser.vita--;
-
-                                                                     let colpito = false;
-                                                                     for (const id of listaId) {
-                                                                                               if (id === laser.proprietario) continue;
-                                                                                               const bersaglio = giocatori[id];
-                                                                                               if (distanza3D(laser, bersaglio) < (RAGGIO_NAVE + RAGGIO_LASER)) {
-                                                                                                                                                                bersaglio.hp -= 25;
-                                                                                                                                                                colpito = true;
-                                                                                                                                                                if (bersaglio.hp <= 0) rigeneraNave(bersaglio);
-                                                                                                                                                                break;
-                                                                                                                                                                }
-                                                                                               }
-                                                                     if (colpito || laser.vita <= 0) laserAttivi.splice(i, 1);
-                                                                     } // fine collisioni laser-navi di esempio
-
-                   // 4. Invio stato a tutti} i giocatori
-                   const statoMondo = JSON.stringify({
-                                                     tipo: 'aggiornamento',
-                                                     giocatori: giocatori,
-                                                     laser: laserAttivi
-                                                     });
-
-
-  
-                   
-  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
+                  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
                                                                          stringa=String(numerogiocatori[spiderman]);
                                                         if (partitaincorso[spiderman]==="s") { // partita in corso
                                                                          if (stringa.length===1) stringa="0"+stringa;
@@ -642,7 +543,6 @@ setInterval(() => { // 20 volte al secondo
     
                     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
                                                     if (client.readyState === WebSocket.OPEN) { // solo se connesso
-                                                                                              client.send(statoStanza = statoMondo); // sarà da cancellare
                                                                                               for (spiderman=0;spiderman<numeropartite;spiderman++) { // cerca il giocatore
                                                                                                                                                     for (geppo=0;geppo<12;geppo++) {
                                                                                                                                                                                    if (giocatore[spiderman*12+geppo]===client.username) { // trovato
