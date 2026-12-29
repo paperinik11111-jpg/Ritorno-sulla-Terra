@@ -10,6 +10,7 @@ let MAX_GIOCATORI = 0;
 const MAX_OGGETTI_PER_PARTITA = 1000;
 const VISTA_MASSIMA=800;
 let codicepartita; // Contiene il numero della partita, da 0 a 9, per il momento solamente la partita 0
+let partitaincorso = []; // contiene lo stato della partita, s in corso, n non in corao
 let numerogiocatori = []; // Numero di giocatori delle partite da 0 a 9
 let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
 let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
@@ -189,6 +190,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           numeropartite++;
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
+                                                                                                                                                          partitaincorso[codicepartita]="s"; // partita in corso
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          numerogiocatori[codicepartita]=Number(action.slice(11,12));
                                                                                                                                                                                          }
@@ -635,8 +637,12 @@ setInterval(() => { // 20 volte al secondo
                                                      laser: laserAttivi
                                                      });
 
-                   for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
+
+  
+                   
+  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
                                                                          stringa=String(numerogiocatori[spiderman]);
+                                                        if (partitaincorso[spiderman]==="s") { // partita in corso
                                                                          if (stringa.length===1) stringa="0"+stringa;
                                                                          stringapartita[spiderman]=stringa;
                                                                          for (geppo=0;geppo<numerogiocatori[spiderman];geppo++) { // per ogni giocatore della partita
@@ -650,7 +656,9 @@ setInterval(() => { // 20 volte al secondo
                                                                                                                                                                              }// fine il giocatore non è eliminato
                                                                                                                                  // fine lista giocatori
                                                                                                                                 } // fine per ogni giocatore della partita
+                                                                                           } // fine partita in corso
                                                                          } // fine per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
+ 
     
                     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
                                                     if (client.readyState === WebSocket.OPEN) { // solo se connesso
@@ -665,6 +673,7 @@ setInterval(() => { // 20 volte al secondo
                                                                                                                                                                                                                                         } // fine trovato
                                                                                                                                                                                    }
                                                                                                                                                     } // fine cerca il giocatore
+                                                                                              if (partitaincorso[lapartita]==="s" && statogiocatore[lapartita*12+ilgiocatore]==="g") { // partita in corso e giocatore non eliminato
                                                                                               stringapersonale="";
                                                                                               iposseduti="";
                                                                                               numerooggettivisti=0;
@@ -781,8 +790,10 @@ setInterval(() => { // 20 volte al secondo
                                                                                               let comunicato=""; // per ora nessun comunicato
                                                                                               stringapersonale=stringapersonale+stringacomunicato+comunicato;
                                                                                               // oggetti visibili da client.username
-                                                                                              client.send(JSON.stringify({ tipo: "agg", testo: stringapartita[client.partita]+stringapersonale})); // esempio, poi dovrà mandare la stringa partita personale
+                                                                                              client.send(JSON.stringify({ tipo: "agg", testo: stringapartita[client.partita]+stringapersonale})); // invia al client la situazione aggiornata
+                                                                                                } // fine partita in corso e giocatore non eliminato
                                                                                               } // fine solo se connesso
+                                                    }
                                                     });  // fine manda la situazione ai giocatori
                   }, 1000 / TICK_RATE); // fine 20 volte al secondo
 
