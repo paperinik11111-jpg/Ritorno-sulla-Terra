@@ -793,7 +793,6 @@ setInterval(() => { // 20 volte al secondo
                                                                                               client.send(JSON.stringify({ tipo: "agg", testo: stringapartita[client.partita]+stringapersonale})); // invia al client la situazione aggiornata
                                                                                                 } // fine partita in corso e giocatore non eliminato
                                                                                               } // fine solo se connesso
-                                                    }
                                                     });  // fine manda la situazione ai giocatori
                   }, 1000 / TICK_RATE); // fine 20 volte al secondo
 
