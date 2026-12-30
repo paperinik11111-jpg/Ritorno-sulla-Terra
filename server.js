@@ -176,7 +176,7 @@ function verificaeliminazione(partita,nomegiocatore) {
                                                                                                                                                                         partita: partita,
                                                                                                                                                                         risultato: stringa
                                                                                                                                                                         });
-                                                                                                                               const urlAruba = "https://www.rgames.it/rstm/fine-partita?" + parametriUrl.toString();
+                                                                                                                               const urlAruba = "https://www.rgames.it/rstm/fine-partita.php?" + parametriUrl.toString();
                                                                                                                                fetch(urlAruba, {
                                                                                                                                                method: "GET",
                                                                                                                                                headers: {
