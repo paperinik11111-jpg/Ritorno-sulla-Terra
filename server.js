@@ -153,7 +153,7 @@ function oraattuale(data = new Date()) {
 
 
 function verificaeliminazione(partita,nomegiocatore) {
-                                                     if (!nomegiocatore || !numerogiocatori[partita] || numerogiocatori[partita] <= 0) return;
+                                                     if (partitaincorso[partita]==="n") return;
                                                      let spiderman;
                                                  let soldativivi=0;
                                                  for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);spiderman++) { // per ogni oggetto
@@ -398,7 +398,6 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                     if (action.slice(0, 9)==="startnyck") { // Richiesta di inizio nuova partita
                                                                                                                                                           numeropartite++;
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
-                                                                                                                                                          partitaincorso[codicepartita]="s"; // partita in corso
                                                                                                                                                           numeroeliminati[codicepartita]=0;
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          numerogiocatori[codicepartita]=Number(action.slice(11,12));
@@ -678,7 +677,8 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                                                                                  rotazioneoggettoxy[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
                                                                                                                                                                                                                  rotazioneoggettoxz[spiderman+MAX_OGGETTI_PER_PARTITA*codicepartita]=0;
                                                                                                                                                                                                                  } // fine asteroidi
-                                                                                                                                                          numerooggetti[codicepartita]=spiderman;
+                                                                                                                                                          numerooggetti[codicepartita]=spiderman;                                                                                                                                                          
+                                                                                                                                                          partitaincorso[codicepartita]="s"; // partita in corso
                                                                                                                                                           // fine nuova partita
                                                                                                                                                           ws.close(); // Chiusura connessione
                                                                                                                                                           return;
