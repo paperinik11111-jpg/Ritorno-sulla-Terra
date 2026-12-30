@@ -683,14 +683,14 @@ const FREQ = 1; // frequenza di aggiornamento della situazione
 
 
 setInterval(() => { // una volta al secondo
-                  // AGGIORNA IL GIOCO
+                  // AGGIORNA L'UNIVERSO
                   for (spiderman=0;spiderman<10;spiderman++) { // per ogni partita
-                                                             for (geppo=spiderman*MAX_OGGETTI_PER_PARTITA;geppo<(spiderman*MAX_OGGETTI_PER_PARTITA+MAX_OGGTTI_PER_PARTITA;geppo++) { // per ogni oggetto
+                                                             for (geppo=spiderman*MAX_OGGETTI_PER_PARTITA;geppo<(spiderman*MAX_OGGETTI_PER_PARTITA+MAX_OGGTTI_PER_PARTITA);geppo++) { // per ogni oggetto
                                                                                                                                                                                    if (tipooggetto[geppo]==="s") energiaoggetto[geppo]--; // consumo vitale soldati 
                                                                                                                                                                                    } // fine per ogni oggetto
                                                             
                                                              } // fine per ogni partita
-                  // FINE AGGIORNA IL GIOCO
+                  // FINE AGGIORNA L'UNIVERSO
                   }, 1000 / FREQ); // fine una volte al secondo
 
 
