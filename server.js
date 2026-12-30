@@ -152,15 +152,15 @@ function oraattuale(data = new Date()) {
                                        }
 
 
-function verificaeliminazione(partita,giocatore) {
+function verificaeliminazione(partita,nomegiocatore) {
                                                  let spiderman;
                                                  let soldativivi=0;
-                                                 for (spiderman=partita*MAX_NUMERO_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_NUMERO_OGGETTI_PER_PARTITA+MAX_NUMERO_OGGETTI_PER_PARTITA);spiderman++) { // per ogni oggetto
-                                                                                                                                                                                                      if (tipooggetto[spiderman]==="s" && proprietariooggetto[spiderman]===giocatore) soldativivi++;
-                                                                                                                                                                                                      } // fine per ogni oggetto
-                                                 if (soldativivi===0) { // elimina il giocatore e verifica se la partita deve finirfe
-                                                                      numeroeliminati[partita]++;                                                
-                                                                      giocatoreeliminato[partita*12+numeroeliminati[partita]]=giocatore;
+                                                 for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);spiderman++) { // per ogni oggetto
+                                                                                                                                                                                 if (tipooggetto[spiderman]==="s" && proprietariooggetto[spiderman]===nomegiocatore) soldativivi++;
+                                                                                                                                                                                 } // fine per ogni oggetto
+                                                 if (soldativivi===0) { // elimina il giocatore e verifica se la partita deve finire
+                                                                      giocatoreeliminato[partita*12+numeroeliminati[partita]]=nomegiocatore;
+                                                                      numeroeliminati[partita]++;
                                                                       if (numeroeliminati[partita]===numerogiocatori[partita]) { // termina la partita
                                                                                                                                let stringa="";
                                                                                                                                let elim="";
@@ -172,7 +172,7 @@ function verificaeliminazione(partita,giocatore) {
                                                                                                                                // Costruisce i parametri nell'URL in modo sicuro (gestisce spazi e caratteri speciali)
                                                                                                                                const parametriUrl = new URLSearchParams({
                                                                                                                                                                         chiave: "Grandegiocorstm",
-                                                                                                                                                                        partita: codicepartita,
+                                                                                                                                                                        partita: partita,
                                                                                                                                                                         risultato: stringa
                                                                                                                                                                         });
                                                                                                                                const urlAruba = "https://www.rgames.it/rstm/fine-partita?" + parametriUrl.toString();
@@ -187,26 +187,7 @@ function verificaeliminazione(partita,giocatore) {
                                                                                                                                .catch(errore => console.error("Errore chiamata ad Aruba:", errore));
                                                                                                                                // chiude tutte le connessioni
                                                                                                                                // Chiude solo le connessioni WebSocket dei giocatori di questa partita
-wss.clients.forEach((client) => {
-    if (client.readyState === WebSocket.OPEN) {
-        // Verifica che il client appartenga alla partita appena finita
-        // (Controlla se il suo username è tra i 12 giocatori di 'codicepartita')
-        let nellaPartitaFinita = false;
-        for (let g = 0; g < 12; g++) {
-            if (giocatore[codicepartita * 12 + g] === client.username) {
-                nellaPartitaFinita = true;
-                break;
-            }
-        }
-                                                                                                                               // fine chiude tutte le connessioni
-                                                                                                                               // butta giu' il server temporanea// 1. Invia i dati di fine partita ad Aruba
-fetch(urlAruba, {
-    method: "GET",
-    headers: { "User-Agent": "NodeServer-RitornoSullaTerra/1.0" }
-})
-.then(risposta => risposta.text())
-.then(testo => console.log("Risposta da Aruba:", testo))
-.catch(errore => console.error("Errore chiamata ad Aruba:", errore));
+const vincitore = giocatoreeliminato[partita * 12 + (numerogiocatori[partita] - 1)] || "Nessuno";
 
 // 2. Avvisa e chiude tutti i client connessi
 wss.clients.forEach((client) => {
@@ -226,6 +207,7 @@ setTimeout(() => {
                                                                                                                                // fine butta giu' il server, temporanea
                                                                                                                                } // fine termina la partita
                                                                       } // fine elimina il giocatore e verifica se la partita deve finire
+                    } // fine funzione
 
 
 wss.on('connection', (ws) => { // Connessione
