@@ -162,6 +162,29 @@ function verificaeliminazione(partita,giocatore) {
                                                                       numeroeliminati[partita]++;                                                
                                                                       giocatoreeliminato[partita*12+numeroeliminati[partita]]=giocatore;
                                                                       if (numeroeliminati[partita]===numerogiocatori[partita]) { // termina la partita
+                                                                                                                               let stringa="";
+                                                                                                                               let elim="";
+                                                                                                                               for (let urca=0;urca<numerogiocatori[partita];urca++) { // prepara la stringa degli eliminati
+                                                                                                                                                                                     elim=giocatoreeliminato[partita*12+urca];
+                                                                                                                                                                                     for (let k=elim.length;k<20;k++) elim=elim+" ";
+                                                                                                                                                                                     stringa=stringa+elim;
+                                                                                                                                                                                     } // fine prepara la stringa degli eliminati
+                                                                                                                               // Costruisce i parametri nell'URL in modo sicuro (gestisce spazi e caratteri speciali)
+                                                                                                                               const parametriUrl = new URLSearchParams({
+                                                                                                                                                                        chiave: "Grandegiocorstm",
+                                                                                                                                                                        partita: codicepartita,
+                                                                                                                                                                        risultato: stringa
+                                                                                                                                                                        });
+                                                                                                                               const urlAruba = "https://www.rgames.it/rstm/fine-partita?" + parametriUrl.toString();
+                                                                                                                               fetch(urlAruba, {
+                                                                                                                                               method: "GET",
+                                                                                                                                               headers: {
+                                                                                                                                                        "User-Agent": "NodeServer-RitornoSullaTerra/1.0"
+                                                                                                                                                        }
+                                                                                                                                               })
+                                                                                                                               .then(risposta => risposta.text())
+                                                                                                                               .then(testo => console.log("Risposta da Aruba:", testo))
+                                                                                                                               .catch(errore => console.error("Errore chiamata ad Aruba:", errore));
                                                                                                                                } // fine termina la partita
                                                                       } // fine elimina il giocatore e verifica se la partita deve finire
                                                  }
