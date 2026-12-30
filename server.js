@@ -226,7 +226,6 @@ setTimeout(() => {
                                                                                                                                // fine butta giu' il server, temporanea
                                                                                                                                } // fine termina la partita
                                                                       } // fine elimina il giocatore e verifica se la partita deve finire
-                                                 }
 
 
 wss.on('connection', (ws) => { // Connessione
