@@ -16,6 +16,7 @@ let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
 let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
 let statogiocatore = []; // g = in gioco, e = eliminato
 let giocatoreeliminato = [];
+let numeroeliminati = [];
 let numeropartite=0; // Numero di partite in corso
 let lapartita=[];
 let ilgiocatore=[];
@@ -128,7 +129,7 @@ function verificaTokenPHP(token) {
 
 
 
-function trovaidoggetto (partita,oggetto) {
+function trovaidoggetto(partita,oggetto) {
                                           for (let spidy=partita*MAX_OGGETTI_PER_PARTITA; spidy<(partita*MAX_OGGETTI_PER_PARTITA+numerooggetti[partita]);spidy++) if (oggetto===nomeoggetto[spidy]) return spidy;
                                           return -1;
                                           }
@@ -149,6 +150,22 @@ function oraattuale(data = new Date()) {
 
                                        return `${ore}${minuti}${secondi}`;
                                        }
+
+
+function verificaeliminazione(partita,giocatore) {
+                                                 let spiderman;
+                                                 let soldativivi=0;
+                                                 for (spiderman=partita*MAX_NUMERO_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_NUMERO_OGGETTI_PER_PARTITA+MAX_NUMERO_OGGETTI_PER_PARTITA);spiderman++) { // per ogni oggetto
+                                                                                                                                                                                                      if (tipooggetto[spiderman]==="s" && proprietariooggetto[spiderman]===giocatore) soldativivi++;
+                                                                                                                                                                                                      } // fine per ogni oggetto
+                                                 if (soldativivi===0) { // elimina il giocatore e verifica se la partita deve finirfe
+                                                                      numeroeliminati[partita]++;                                                
+                                                                      giocatoreeliminato[partita*12+numeroeliminati[partita]]=giocatore;
+                                                                      if (numeroeliminati[partita]===numerogiocatori[partita]) { // termina la partita
+                                                                                                                               } // fine termina la partita
+                                                                      } // fine elimina il giocatore e verifica se la partita deve finire
+                                                 }
+
 
 wss.on('connection', (ws) => { // Connessione
                              let usernameGiocatore = null;
@@ -338,6 +355,7 @@ wss.on('connection', (ws) => { // Connessione
                                                                                                                                                           numeropartite++;
                                                                                                                                                           codicepartita=Number(action.slice(9,10));
                                                                                                                                                           partitaincorso[codicepartita]="s"; // partita in corso
+                                                                                                                                                          numeroeliminati[codicepartita]=0;
                                                                                                                                                           if (action.slice(10,11)==="0") {
                                                                                                                                                                                          numerogiocatori[codicepartita]=Number(action.slice(11,12));
                                                                                                                                                                                          }
@@ -850,10 +868,13 @@ setInterval(() => { // una volta al secondo
                   // AGGIORNA L'UNIVERSO
                   for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita
                                                                         if (partitaincorso[spiderman]==="s") { // partita in corso
-                                                             for (geppo=spiderman*MAX_OGGETTI_PER_PARTITA;geppo<(spiderman*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);geppo++) { // per ogni oggetto
-                                                                                                                                                                                   if (tipooggetto[geppo]==="s") energiaoggetto[geppo]--; // consumo vitale soldati
-                                                                                                                                                                                   if (energiaoggetto[geppo]<1) tipooggetto[geppo]="e"; // soldato eliminato causa fine energia
-                                                                                                                                                                                   } // fine per ogni oggetto
+                                                                                                             for (geppo=spiderman*MAX_OGGETTI_PER_PARTITA;geppo<(spiderman*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);geppo++) { // per ogni oggetto
+                                                                                                                                                                                                                                     if (tipooggetto[geppo]==="s") energiaoggetto[geppo]--; // consumo vitale soldati
+                                                                                                                                                                                                                                     if (energiaoggetto[geppo]<1) { // soldato eliminato causa fine energia
+                                                                                                                                                                                                                                                                  tipooggetto[geppo]="e";
+                                                                                                                                                                                                                                                                  verificaeliminazione(spiderman,proprietariooggetto[geppo]); // controlla se il giocatore deve essere eliminato
+                                                                                                                                                                                                                                                                  } // fine soldato eliminato causa fine energia
+                                                                                                                                                                                                                                     } // fine per ogni oggetto
                                                             
                                                              } // fine partita in corso
                                                              } // fine per ogni partita
