@@ -511,6 +511,7 @@ return;
                         }); // fine richiesta disconnessione
 }); // fine connessione
 
+
 // CICLO DI GIOCO A 20 Hz
 const TICK_RATE = 20; // frequenza di aggiornamento della situazione
 const RAGGIO_NAVE = 1.4;
@@ -675,6 +676,22 @@ setInterval(() => { // 20 volte al secondo
                                                                                               } // fine solo se connesso
                                                     });  // fine manda la situazione ai giocatori
                   }, 1000 / TICK_RATE); // fine 20 volte al secondo
+
+
+// CICLO DI GIOCO A 1 HZ
+const FREQ = 1; // frequenza di aggiornamento della situazione
+
+
+setInterval(() => { // una volta al secondo
+                  // AGGIORNA IL GIOCO
+                  for (spiderman=0;spiderman<10;spiderman++) { // per ogni partita
+                                                             for (geppo=spiderman*MAX_OGGETTI_PER_PARTITA;geppo<(spiderman*MAX_OGGETTI_PER_PARTITA+MAX_OGGTTI_PER_PARTITA;geppo++) { // per ogni oggetto
+                                                                                                                                                                                   if (tipooggetto[geppo]==="s") energiaoggetto[geppo]--; // consumo vitale soldati 
+                                                                                                                                                                                   } // fine per ogni oggetto
+                                                            
+                                                             } // fine per ogni partita
+                  // FINE AGGIORNA IL GIOCO
+                  }, 1000 / FREQ); // fine una volte al secondo
 
 
 serverHttp.listen(PORTA, () => {
