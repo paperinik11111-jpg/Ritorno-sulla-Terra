@@ -156,7 +156,7 @@ function verificaeliminazione(partita,nomegiocatore) {
                                                      if (partitaincorso[partita]==="n") return;
                                                      let spiderman;
                                                  let soldativivi=0;
-                                                 for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+numeroggetti[partita]);spiderman++) { // per ogni oggetto
+                                                 for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+numerooggetti[partita]);spiderman++) { // per ogni oggetto
                                                                                                                                                                                  if (tipooggetto[spiderman]==="s" && proprietariooggetto[spiderman]===nomegiocatore) soldativivi++;
                                                                                                                                                                                  } // fine per ogni oggetto
                                                  if (soldativivi===0) { // elimina il giocatore e verifica se la partita deve finire
