@@ -10,9 +10,9 @@ let MAX_GIOCATORI = 0;
 const MAX_OGGETTI_PER_PARTITA = 1000;
 const VISTA_MASSIMA=800;
 let codicepartita; // Contiene il numero della partita, da 0 a 9, per il momento solamente la partita 0
-let partitaincorso = new Array(10).fill("n");; // contiene lo stato della partita, s in corso, n non in corso
+let partitaincorso = new Array(10).fill("n"); // contiene lo stato della partita, s in corso, n non in corso
 let numerogiocatori = []; // Numero di giocatori delle partite da 0 a 9
-let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
+let numerooggetti = [new Array(10).fill(0); // Numero di oggetti delle partite da 0 a 9
 let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
 let statogiocatore = []; // g = in gioco, e = eliminato
 let giocatoreeliminato = [];
@@ -156,7 +156,7 @@ function verificaeliminazione(partita,nomegiocatore) {
                                                      if (partitaincorso[partita]==="n") return;
                                                      let spiderman;
                                                  let soldativivi=0;
-                                                 for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);spiderman++) { // per ogni oggetto
+                                                 for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+numeroggetti[partita]);spiderman++) { // per ogni oggetto
                                                                                                                                                                                  if (tipooggetto[spiderman]==="s" && proprietariooggetto[spiderman]===nomegiocatore) soldativivi++;
                                                                                                                                                                                  } // fine per ogni oggetto
                                                  if (soldativivi===0) { // elimina il giocatore e verifica se la partita deve finire
