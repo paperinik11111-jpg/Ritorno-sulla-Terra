@@ -153,7 +153,7 @@ function oraattuale(data = new Date()) {
 
 
 function verificaeliminazione(partita,nomegiocatore) {
-                                                     if (!nomeGiocatore || !numerogiocatori[partita] || numerogiocatori[partita] <= 0) return;
+                                                     if (!nomegiocatore || !numerogiocatori[partita] || numerogiocatori[partita] <= 0) return;
                                                      let spiderman;
                                                  let soldativivi=0;
                                                  for (spiderman=partita*MAX_OGGETTI_PER_PARTITA;spiderman<(partita*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);spiderman++) { // per ogni oggetto
