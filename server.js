@@ -161,6 +161,167 @@ wss.on('connection', (ws) => { // Connessione
                                                               try { // try
                                                                   const dati = JSON.parse(messaggio);
 
+                                                                if (dati.tipo !== "login") { // ultima aggiunta
+    const nickMittente = ws.username; // Assumendo che al login tu abbia salvato ws.username
+    if (!nickMittente) return; // Client non ancora identificato
+
+    // 1. Rintraccia il giocatore e la sua partita (0..9)
+    let codicepartita = -1;
+    for (let p = 0; p < 10; p++) {
+        for (let g = 0; g < 12; g++) {
+            if (giocatore[p * 12 + g] === nickMittente) {
+                codicepartita = p;
+                break;
+            }
+        }
+        if (codicepartita !== -1) break;
+    }
+
+    if (codicepartita === -1) return; // Giocatore non trovato in nessuna partita
+
+    // 2. Verifica che non sia nell'array degli eliminati (indice: codicepartita * 12 + ordine)
+    // (Sostituisci 'giocatoreeliminato' con il nome esatto del tuo array degli eliminati)
+    for (let e = 0; e < 12; e++) {
+        if (giocatoreeliminato[codicepartita * 12 + e] === nickMittente) {
+            return; // Il giocatore è stato eliminato: ignora ogni comando
+        }
+    }
+
+    const inizio = codicepartita * MAX_OGGETTI_PER_PARTITA;
+    const fine = inizio + MAX_OGGETTI_PER_PARTITA;
+
+    // =====================================================================
+    // 1. SALITA A BORDO / SPOSTAMENTO IN SEZIONE COMANDO (tipo: "sal")
+    // JSON atteso: { tipo: "sal", oggetto: "a0001", soldato: "s0001" }
+    // =====================================================================
+    if (dati.tipo === "sal") {
+        const nomeCont = dati.oggetto;
+        const nomeSold = dati.soldato;
+        if (!nomeCont || !nomeSold || nomeCont === nomeSold) return;
+
+        let idxCont = -1;
+        let idxSold = -1;
+        for (let i = inizio; i < fine; i++) {
+            if (nomeoggetto[i] === nomeCont) idxCont = i;
+            if (nomeoggetto[i] === nomeSold) idxSold = i;
+        }
+
+        if (idxCont === -1 || idxSold === -1) return;
+        if (proprietariooggetto[idxCont] !== nickMittente || proprietariooggetto[idxSold] !== nickMittente) return;
+        if (tipooggetto[idxSold] !== "Soldato") return;
+        if (costruzionespoggetto[idxCont] !== "s") return;
+
+        const rimuoviDaStringa = (str, target) => {
+            let nuova = "";
+            let trovato = false;
+            for (let pos = 0; pos < str.length; pos += 5) {
+                const pezzo = str.slice(pos, pos + 5);
+                if (pezzo === target && !trovato) trovato = true;
+                else nuova += pezzo;
+            }
+            return { nuova, trovato };
+        };
+
+        if (oggettidentrosp[idxCont].includes(nomeSold)) {
+            oggettochelocontiene[idxSold] = nomeCont;
+            return;
+        }
+
+        let eraDentro = false;
+        const sezioniSec = [
+            { arr: oggettidentrosezioneuno, num: numerooggettidentrosezioneuno },
+            { arr: oggettidentrosezionedue, num: numerooggettidentrosezionedue },
+            { arr: oggettidentrosezionetre, num: numerooggettidentrosezionetre }
+        ];
+
+        for (let s = 0; s < sezioniSec.length; s++) {
+            const res = rimuoviDaStringa(sezioniSec[s].arr[idxCont], nomeSold);
+            if (res.trovato) {
+                sezioniSec[s].arr[idxCont] = res.nuova;
+                sezioniSec[s].num[idxCont]--;
+                eraDentro = true;
+                break;
+            }
+        }
+
+        // Caso Caccia parcheggiato in un Ponte di un'Astronave
+        if (!eraDentro && oggettochelocontiene[idxCont] !== "00000") {
+            const nomeMadre = oggettochelocontiene[idxCont];
+            let idxMadre = -1;
+            for (let i = inizio; i < fine; i++) {
+                if (nomeoggetto[i] === nomeMadre) { idxMadre = i; break; }
+            }
+            if (idxMadre !== -1) {
+                const ponti = [
+                    { arr: oggettidentrosezioneuno, num: numerooggettidentrosezioneuno },
+                    { arr: oggettidentrosezionedue, num: numerooggettidentrosezionedue }
+                ];
+                for (let p = 0; p < ponti.length; p++) {
+                    if (ponti[p].arr[idxMadre].includes(nomeCont) && ponti[p].arr[idxMadre].includes(nomeSold)) {
+                        const res = rimuoviDaStringa(ponti[p].arr[idxMadre], nomeSold);
+                        if (res.trovato) {
+                            ponti[p].arr[idxMadre] = res.nuova;
+                            ponti[p].num[idxMadre]--;
+                            eraDentro = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!eraDentro) return;
+
+        // Inserisce nella Sezione Principale e aggiorna oggettochelocontiene
+        oggettidentrosp[idxCont] += nomeSold;
+        numerooggettidentrosp[idxCont]++;
+        oggettochelocontiene[idxSold] = nomeCont;
+
+        // Allinea posizione del soldato
+        posizionexoggetto[idxSold] = posizionexoggetto[idxCont];
+        posizioneyoggetto[idxSold] = posizioneyoggetto[idxCont] + ((tipooggetto[idxCont] === "Pianeta" || nomeCont.startsWith("p")) ? 100 : 0);
+        posizionezoggetto[idxSold] = posizionezoggetto[idxCont];
+        return;
+    }
+
+    // =====================================================================
+    // 2. MODIFICA FORZA SCUDI (tipo: "scudi")
+    // JSON atteso: { tipo: "scudi", oggetto: "a0001", sezione: 0, variazione: 1 }
+    // =====================================================================
+    if (dati.tipo === "scudi") {
+        const nomeObj = dati.oggetto;
+        const sezione = Number(dati.sezione);
+        const variazione = Number(dati.variazione);
+        if (!nomeObj || isNaN(sezione) || (variazione !== 1 && variazione !== -1)) return;
+
+        let idx = -1;
+        for (let i = inizio; i < fine; i++) {
+            if (nomeoggetto[i] === nomeObj) { idx = i; break; }
+        }
+        if (idx === -1 || proprietariooggetto[idx] !== nickMittente) return;
+
+        let arrScudi = null;
+        if (sezione === 0 && costruzionespoggetto[idx] === "s") arrScudi = scudispoggetto;
+        else if (sezione === 1 && costruzionesezioneunooggetto[idx] === "s") arrScudi = scudisezioneunooggetto;
+        else if (sezione === 2 && costruzionesezionedueoggetto[idx] === "s") arrScudi = scudisezionedueoggetto;
+        else if (sezione === 3 && costruzionesezionetreoggetto[idx] === "s") arrScudi = scudisezionetreoggetto;
+
+        if (!arrScudi) return;
+
+        const nuovoVal = arrScudi[idx] + variazione;
+        if (nuovoVal >= 0 && nuovoVal <= 99) arrScudi[idx] = nuovoVal;
+        return;
+    }
+
+    // =====================================================================
+    // 3. MOVIMENTO PERSONALE SOLDATO / PILOTAGGIO (tipo: "mps")
+    // JSON atteso: { tipo: "mps", soldato: "s0001", tasti: { ... } }
+    // =====================================================================
+    if (dati.tipo === "mps") {
+        // Qui gestiamo il movimento del soldato (o del mezzo se il soldato è nella sezione principale)
+    }
+} // fine ultima aggiunta
+
                                                                    // LOGIN CON TOKEN PHP
                                                                    if (dati.tipo === 'login' && !usernameGiocatore) { // login
                                                                                                                     const messaggioweb = verificaTokenPHP(dati.token);
