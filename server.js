@@ -185,6 +185,45 @@ function verificaeliminazione(partita,giocatore) {
                                                                                                                                .then(risposta => risposta.text())
                                                                                                                                .then(testo => console.log("Risposta da Aruba:", testo))
                                                                                                                                .catch(errore => console.error("Errore chiamata ad Aruba:", errore));
+                                                                                                                               // chiude tutte le connessioni
+                                                                                                                               // Chiude solo le connessioni WebSocket dei giocatori di questa partita
+wss.clients.forEach((client) => {
+    if (client.readyState === WebSocket.OPEN) {
+        // Verifica che il client appartenga alla partita appena finita
+        // (Controlla se il suo username è tra i 12 giocatori di 'codicepartita')
+        let nellaPartitaFinita = false;
+        for (let g = 0; g < 12; g++) {
+            if (giocatore[codicepartita * 12 + g] === client.username) {
+                nellaPartitaFinita = true;
+                break;
+            }
+        }
+                                                                                                                               // fine chiude tutte le connessioni
+                                                                                                                               // butta giu' il server temporanea// 1. Invia i dati di fine partita ad Aruba
+fetch(urlAruba, {
+    method: "GET",
+    headers: { "User-Agent": "NodeServer-RitornoSullaTerra/1.0" }
+})
+.then(risposta => risposta.text())
+.then(testo => console.log("Risposta da Aruba:", testo))
+.catch(errore => console.error("Errore chiamata ad Aruba:", errore));
+
+// 2. Avvisa e chiude tutti i client connessi
+wss.clients.forEach((client) => {
+    if (client.readyState === WebSocket.OPEN) {
+        client.send(JSON.stringify({ tipo: "fine_partita", vincitore: vincitore }));
+        client.close(1000, "Partita terminata");
+    }
+});
+
+// 3. Attende 2 secondi per completare l'invio ad Aruba e ai client, poi spegne il server
+setTimeout(() => {
+    console.log("Arresto del server in corso...");
+    wss.close();
+    process.exit(0);
+}, 5000);
+
+                                                                                                                               // fine butta giu' il server, temporanea
                                                                                                                                } // fine termina la partita
                                                                       } // fine elimina il giocatore e verifica se la partita deve finire
                                                  }
