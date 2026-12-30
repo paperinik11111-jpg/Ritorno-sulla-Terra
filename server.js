@@ -10,11 +10,12 @@ let MAX_GIOCATORI = 0;
 const MAX_OGGETTI_PER_PARTITA = 1000;
 const VISTA_MASSIMA=800;
 let codicepartita; // Contiene il numero della partita, da 0 a 9, per il momento solamente la partita 0
-let partitaincorso = []; // contiene lo stato della partita, s in corso, n non in corao
+let partitaincorso = []; // contiene lo stato della partita, s in corso, n non in corso
 let numerogiocatori = []; // Numero di giocatori delle partite da 0 a 9
 let numerooggetti = []; // Numero di oggetti delle partite da 0 a 9
 let giocatore = []; // Nicknames dei giocatori, per la partita 0 da 0 a 11, per la partita 1 da 12 a 23, ecc.
 let statogiocatore = []; // g = in gioco, e = eliminato
+let giocatoreeliminato = [];
 let numeropartite=0; // Numero di partite in corso
 let lapartita=[];
 let ilgiocatore=[];
@@ -683,24 +684,24 @@ setInterval(() => { // 20 volte al secondo
                   const listaId = Object.keys(giocatori);
                   if (listaId.length === 0) return;
 
-                  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
-                                                                         stringa=String(numerogiocatori[spiderman]);
-                                                        if (partitaincorso[spiderman]==="s") { // partita in corso
-                                                                         if (stringa.length===1) stringa="0"+stringa;
-                                                                         stringapartita[spiderman]=stringa;
-                                                                         for (geppo=0;geppo<numerogiocatori[spiderman];geppo++) { // per ogni giocatore della partita
-                                                                                                                                // lista giocatori
-                                                                                                                                if (statogiocatore[geppo+12*spiderman]==="g") { // il giocatore non è eliminato
-                                                                                                                                                                              stringa=giocatore[geppo+12*spiderman];
-                                                                                                                                                                              for (pianeta=stringa.length;pianeta<20;pianeta++) {
-                                                                                                                                                                                                                                stringa=stringa+ " ";
-                                                                                                                                                                                                                                }
-                                                                                                                                                                              stringapartita[spiderman]=stringapartita[spiderman]+stringa;
-                                                                                                                                                                             }// fine il giocatore non è eliminato
-                                                                                                                                 // fine lista giocatori
-                                                                                                                                } // fine per ogni giocatore della partita
-                                                                                           } // fine partita in corso
-                                                                         } // fine per ogni partita, da 0 a 9, anche se per ora si gioca solamente la 0
+                  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita, al massimo da 0 a 9, anche se per ora si gioca solamente la 0
+                                                                        stringa=String(numerogiocatori[spiderman]);
+                                                                        if (partitaincorso[spiderman]==="s") { // partita in corso
+                                                                                                             if (stringa.length===1) stringa="0"+stringa;
+                                                                                                             stringapartita[spiderman]=stringa;
+                                                                                                             for (geppo=0;geppo<numerogiocatori[spiderman];geppo++) { // per ogni giocatore della partita
+                                                                                                                                                                    // lista giocatori
+                                                                                                                                                                    if (statogiocatore[geppo+12*spiderman]==="g") { // il giocatore non è eliminato
+                                                                                                                                                                                                                  stringa=giocatore[geppo+12*spiderman];
+                                                                                                                                                                                                                  for (pianeta=stringa.length;pianeta<20;pianeta++) {
+                                                                                                                                                                                                                                                                    stringa=stringa+ " ";
+                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                  stringapartita[spiderman]=stringapartita[spiderman]+stringa;
+                                                                                                                                                                                                                  }// fine il giocatore non è eliminato
+                                                                                                                                                                   // fine lista giocatori
+                                                                                                                                                                   } // fine per ogni giocatore della partita
+                                                                                                             } // fine partita in corso
+                                                                         } // fine per ogni partita, al massimo da 0 a 9, anche se per ora si gioca solamente la 0
  
     
                     wss.clients.forEach((client) => { // Manda la situazione ai giocatori
@@ -847,12 +848,14 @@ setInterval(() => { // una volta al secondo
                   let spiderman;
                   let geppo;
                   // AGGIORNA L'UNIVERSO
-                  for (spiderman=0;spiderman<10;spiderman++) { // per ogni partita
+                  for (spiderman=0;spiderman<numeropartite;spiderman++) { // per ogni partita
+                                                                        if (partitaincorso[spiderman]==="s") { // partita in corso
                                                              for (geppo=spiderman*MAX_OGGETTI_PER_PARTITA;geppo<(spiderman*MAX_OGGETTI_PER_PARTITA+MAX_OGGETTI_PER_PARTITA);geppo++) { // per ogni oggetto
                                                                                                                                                                                    if (tipooggetto[geppo]==="s") energiaoggetto[geppo]--; // consumo vitale soldati
                                                                                                                                                                                    if (energiaoggetto[geppo]<1) tipooggetto[geppo]="e"; // soldato eliminato causa fine energia
                                                                                                                                                                                    } // fine per ogni oggetto
                                                             
+                                                             } // fine partita in corso
                                                              } // fine per ogni partita
                   // FINE AGGIORNA L'UNIVERSO
                   }, 1000 / FREQ); // fine una volta al secondo
